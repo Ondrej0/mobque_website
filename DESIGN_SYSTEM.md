@@ -572,3 +572,37 @@ These are **inferred continuity principles**, not additional design concepts:
 | Semantic heading levels and universal container rules | Not established by the visual properties |
 
 **Evidence boundary:** These unresolved points should remain unresolved in the specification rather than being silently normalised into new design decisions.
+
+---
+
+## 8. Composition guidance for implementation
+
+The following guidance records additional visual observations for implementation. It does not add confirmed Figma measurements, establish page content, or prescribe a universal page structure.
+
+### 8.1 Layout character
+
+**Inferred from the supplied visual direction:**
+
+- Prefer wide, editorial compositions with strong shared left and right edges.
+- Let substantial photography occupy a meaningful proportion of a section rather than treating imagery as a small decorative thumbnail.
+- Use paired media and text layouts, full-width image bands and three-across editorial groups where the content supports them.
+- Keep the number of competing elements low. Density should come from scale contrast and alignment, not from extra decoration.
+- Use deliberate whitespace to create pauses between visual groups; avoid applying the same large vertical padding to every section.
+
+### 8.2 Type and image relationship
+
+**Inferred:**
+
+- Display headings should feel emphatic but remain proportionate to the image and surrounding content. Avoid making the largest heading dominate the entire viewport without a compositional reason.
+- Supporting text should remain contained and readable beside imagery rather than stretching across the full content span.
+- Photography should feel direct and unfiltered. Temporary imagery should use neutral, correctly proportioned placeholders and should not introduce decorative branded graphics.
+
+### 8.3 Component composition
+
+**Inferred implementation principle:**
+
+- Shared containers, section wrappers, headings, buttons, cards and media/text compositions should carry the Fire & Focus proportions by default.
+- A page should normally compose these components without extensive page-specific spacing overrides.
+- Rules, labels and numeric prefixes are editorial alignment devices. They should remain restrained and support the content hierarchy.
+
+These observations are intentionally qualitative. Exact container widths, section heights, image crops and page ordering remain content and layout decisions for future approved pages.

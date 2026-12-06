@@ -7,10 +7,10 @@ export function CallToAction({ title, description, action }: {
   action: { label: string; href: string };
 }) {
   return (
-    <section className="bg-fire py-16 text-cream sm:py-20">
+    <section className="bg-fire py-[54px] text-cream sm:py-16">
       <Container>
-        <h2 className="max-w-4xl font-display text-4xl font-bold leading-none sm:text-6xl">{title}</h2>
-        {description && <p className="mt-6 max-w-2xl text-lg">{description}</p>}
+        <h2 className="max-w-3xl font-display text-[clamp(3.5rem,6vw,5rem)] font-bold leading-[0.94]">{title}</h2>
+        {description && <p className="mt-7 max-w-2xl text-[19px] leading-[28.5px]">{description}</p>}
         <ActionLink href={action.href} variant="inverse" className="mt-8">{action.label}</ActionLink>
       </Container>
     </section>

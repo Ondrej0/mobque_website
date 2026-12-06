@@ -45,12 +45,15 @@ npm run start
 ## Project structure
 
 ```text
-src/app/             App Router routes, root layout, and global styles
+src/app/             App Router routes, root layout, homepage, and global styles
+src/components/layout/  Shared site header and footer
 src/components/ui/   Reusable UI primitives
 src/components/sections/  Composable section patterns
 src/components/seo/  Safe JSON-LD rendering
 src/lib/seo/         Site configuration, URLs, metadata, schema builders
 public/              Static assets
+docs/design-references/  Supplied visual reference material
+tests/               Focused SEO helper tests
 DESIGN_SYSTEM.md     Approved Fire & Focus visual design reference
 AGENTS.md            Development and coding guidelines
 next.config.ts       Next.js configuration
@@ -64,6 +67,8 @@ tsconfig.json        TypeScript configuration
 
 Without a confirmed origin and approved paths, pages stay `noindex`, the sitemap is empty, and robots disallows crawling. Do not add business address, service area, contact details, ratings, or service schema until verified.
 
+The homepage currently uses provisional editorial copy and neutral photography placeholders. Replace those values with confirmed business content and photography before enabling indexing.
+
 ## Adding a page
 
 Build its approved visible content with the primitives in `src/components/ui/` and section patterns in `src/components/sections/`. `ActionLink` is for navigation, `EditorialImage` requires alt text, and `SectionHeading` lets the semantic heading level differ from the visual style.
@@ -73,4 +78,5 @@ Put the title and description in a shared page content object. Call `createPageM
 ## Project references
 
 - [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) is the central reference for the approved visual design system.
+- [docs/design-references/02 — Fire & Focus.png](docs/design-references/02%20%E2%80%94%20Fire%20%26%20Focus.png) is the supplied visual reference for composition and aesthetic review.
 - [AGENTS.md](AGENTS.md) defines development and coding conventions for this project.

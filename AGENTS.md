@@ -53,3 +53,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - For each new indexable page, define approved visible content first. Use `createPageMetadata` from `src/lib/seo/metadata.ts` for its unique title, description, canonical and social tags. Add its path to `siteConfig.indexablePaths` in `src/lib/seo/config.ts` only when the page and production `SITE_URL` are confirmed.
 - The root layout emits `websiteNode` once when indexing is enabled. For an approved page, compose `webPageNode` and, if visible breadcrumbs exist, `breadcrumbNode` from `src/lib/seo/structured-data.ts`; render one page graph through `JsonLd` in `src/components/seo/JsonLd.tsx`. Use the same breadcrumb data for `Breadcrumbs` and its schema. Never invent business, service, review or location data.
 - Check page indexing, sitemap and robots output together. Keep canonical and schema URLs aligned, images optimised, headings logical, links crawlable, and page content server rendered where possible. No SEO step is optional for an indexable page.
+
+## Fire & Focus visual review
+
+- Consult `DESIGN_SYSTEM.md` and the supplied `docs/design-references/02 — Fire & Focus.png` reference when creating or modifying visual layouts. The image is a visual reference for composition and aesthetic, not a source of mandatory page content or structure.
+- Visual consistency includes composition, proportions, content widths, spacing, typography scale, image size and crop, density, alignment, surfaces, rules and footer/navigation rhythm, as well as colours and fonts.
+- Correct visual problems at the shared component level. Avoid solving a reusable component problem with repeated page-specific overrides.
+- New components should look native to the Fire & Focus identity: editorial, image-led, flat, square-edged and restrained. Use neutral placeholders when photography is unavailable; do not invent decorative branded graphics.
+- Deeesign is an engineering reference only. Its visual language, spacing conventions, proportions, branding and styling must not influence MoBQue.
+- Check significant visual changes against both design references and at desktop, tablet and mobile widths when tooling is available. Record missing assets or inspection limitations rather than claiming visual validation.

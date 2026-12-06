@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+  <title id="title">Temporary kitchen placeholder</title>
+  <desc id="desc">A neutral warm grey placeholder reserved for future MoBQue food photography.</desc>
+  <rect width="900" height="700" fill="#D8D4CA"/>
+  <rect x="54" y="54" width="792" height="592" fill="#CCCAC4"/>
+  <line x1="54" y1="520" x2="846" y2="520" stroke="#565955" stroke-width="2" opacity=".35"/>
+  <text x="54" y="570" fill="#565955" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3">PHOTOGRAPHY PLACEHOLDER</text>
+</svg>

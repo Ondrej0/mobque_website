@@ -14,7 +14,7 @@ export function ActionLink({ variant = "primary", className = "", children, ...p
   };
   return (
     <Link
-      className={`inline-flex min-h-12 items-center justify-center gap-6 font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire ${variant === "text" ? "" : "px-6 py-4"} ${styles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire ${variant === "text" ? "gap-3 text-base font-bold leading-[23.2px]" : "h-[53px] gap-[25px] px-6 text-[15px] leading-[21px]"} ${styles[variant]} ${className}`}
       {...props}
     >
       <span>{children}</span><span aria-hidden="true">→</span>

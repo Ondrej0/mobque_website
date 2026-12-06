@@ -3,6 +3,8 @@ import { Barlow_Condensed, DM_Sans } from "next/font/google";
 import { siteConfig } from "@/lib/seo/config";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { schemaGraph, websiteNode } from "@/lib/seo/structured-data";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -29,7 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${dmSans.variable} ${barlowCondensed.variable} h-full antialiased`}
     >
       <body className="min-h-full">
+        <Header />
         {children}
+        <Footer />
         {siteConfig.indexablePaths.length > 0 && <JsonLd data={schemaGraph(websiteNode())} />}
       </body>
     </html>

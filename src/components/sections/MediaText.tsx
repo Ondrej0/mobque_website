@@ -9,8 +9,8 @@ export function MediaText({ image, children, reverse = false }: {
   reverse?: boolean;
 }) {
   return (
-    <section className="py-14 lg:py-20">
-      <Container className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+    <section className="py-[54px] lg:py-20">
+      <Container className="grid items-center gap-10 md:grid-cols-2 lg:gap-[68px]">
         <div className={reverse ? "md:order-2" : ""}><EditorialImage {...image} className="w-full" /></div>
         <div>{children}</div>
       </Container>
