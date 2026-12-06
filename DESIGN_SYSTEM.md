@@ -152,7 +152,7 @@ The design contains numerous closely spaced heading sizes. These are **observed 
 | `13 / 18.85` | Small uppercase labels |
 | `15 / 21.75` | Active navigation and compact group headings |
 | `16 / 23.2` | Emphasised text links |
-| `18 / 26.1` | Accent numbering |
+| `18 / 26.1` | Accent labels and compact editorial markers |
 
 ### 2.5 Typography principles
 
@@ -603,6 +603,16 @@ The following guidance records additional visual observations for implementation
 
 - Shared containers, section wrappers, headings, buttons, cards and media/text compositions should carry the Fire & Focus proportions by default.
 - A page should normally compose these components without extensive page-specific spacing overrides.
-- Rules, labels and numeric prefixes are editorial alignment devices. They should remain restrained and support the content hierarchy.
+- Rules and labels are editorial alignment devices. Keep section labels descriptive without numerical prefixes or slash separators; numeric markers may still be used for content cards when they communicate an explicit sequence.
 
 These observations are intentionally qualitative. Exact container widths, section heights, image crops and page ordering remain content and layout decisions for future approved pages.
+
+## 9. Motion guidance
+
+Motion is a restrained enhancement to the existing identity, not a new visual focal point.
+
+- Use the shared `Reveal` component for one-shot viewport reveals rather than adding independent animation implementations.
+- Keep reveals subtle: fade plus approximately `12–20px` upward movement, smooth ease-out timing, and approximately `400–600ms` duration.
+- Use light `80–100ms` stagger delays only for related cards or image groups.
+- Keep content visible when JavaScript is unavailable, and disable transitions for `prefers-reduced-motion`.
+- Do not use parallax, scroll hijacking, bouncing, excessive scaling or repeated attention-grabbing motion.

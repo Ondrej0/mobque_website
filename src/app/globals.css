@@ -10,6 +10,9 @@
   --brand-deep-red: #a62b20;
   --brand-divider: #c9c8c2;
   --brand-input-border: #b3b1a9;
+  --motion-duration: 520ms;
+  --motion-distance: 16px;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -32,3 +35,11 @@ body {
   font-family: var(--font-dm-sans), sans-serif;
 }
 ::selection { background: var(--brand-fire); color: white; }
+
+.reveal { transition: opacity var(--motion-duration) var(--motion-ease), transform var(--motion-duration) var(--motion-ease); transition-delay: var(--reveal-delay, 0ms); }
+.reveal-hidden { opacity: 0; transform: translateY(var(--motion-distance)); }
+.reveal-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; }
+  .reveal-hidden, .reveal-visible { opacity: 1; transform: none; }
+}

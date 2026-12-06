@@ -2,87 +2,99 @@ import type { Metadata } from "next";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { VisualPlaceholder } from "@/components/ui/VisualPlaceholder";
 import { EditorialImage } from "@/components/ui/EditorialImage";
-import { EditorialCard } from "@/components/sections/EditorialCard";
-import { MediaText } from "@/components/sections/MediaText";
+import { Reveal } from "@/components/ui/Reveal";
+import { VideoHero } from "@/components/sections/VideoHero";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { schemaGraph, webPageNode } from "@/lib/seo/structured-data";
 
 const pageContent = {
-  title: "Food with a point of view",
-  description: "MoBQue brings generous food, considered detail and an easy sense of occasion to the moments people remember.",
+  title: "Great food. Reliable service.",
+  description: "MoBQue brings thoughtful menus, calm delivery and food that gives every gathering its own sense of occasion.",
 };
 
-export const metadata: Metadata = createPageMetadata({
-  path: "/",
-  title: pageContent.title,
-  description: pageContent.description,
-});
+const services = [
+  { number: "01", title: "Corporate and workplace catering", description: "Food that keeps teams well-fed, focused and ready for the next good idea.", image: "/pexels-enginakyurt-5374420.jpg", alt: "Close-up of burgers prepared for a gathering" },
+  { number: "02", title: "Event catering", description: "A generous, considered menu for celebrations, launches and everything worth bringing people together for.", image: "/pexels-sheelu-cyriac-1146481451-25068361.jpg", alt: "A plated breakfast spread prepared for guests" },
+  { number: "03", title: "On-site catering", description: "Flexible food service, delivered with a practical approach and a little bit of theatre.", image: "/pexels-magda-ehlers-pexels-34256178.jpg", alt: "A catering trailer ready for service" },
+] as const;
+
+const gallery = [
+  { image: "/pexels-enginakyurt-5374420.jpg", alt: "Burgers prepared for a catering event", caption: "Food" },
+  { image: "/pexels-isabella-rubie-297239025-14064592.jpg", alt: "Freshly prepared food being served", caption: "Gatherings" },
+  { image: "/pexels-magda-ehlers-pexels-34256178.jpg", alt: "Catering trailer at an outdoor event", caption: "On the road" },
+  { image: "/pexels-sheelu-cyriac-1146481451-25068361.jpg", alt: "A generous plate prepared for guests", caption: "Menus" },
+  { image: "/pexels-thisismitchhere-17201458.jpg", alt: "Food close-up from a catering service", caption: "Details" },
+  { image: "/pexels-zubephotography-40864108.jpg", alt: "A prepared dish ready to share", caption: "The table" },
+] as const;
+
+export const metadata: Metadata = createPageMetadata({ path: "/", title: pageContent.title, description: pageContent.description });
 
 export default function Home() {
   return (
-    <main>
+    <main id="top">
       <JsonLd data={schemaGraph(webPageNode({ path: "/", name: pageContent.title, description: pageContent.description }))} />
+      <VideoHero />
 
-      <section className="bg-cream text-charcoal">
-        <Container className="grid items-center gap-12 py-[54px] sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-[68px] lg:py-[84px]">
-          <div>
-            <p className="mb-5 text-[13px] font-bold leading-[18.85px] text-fire">Food / people / place</p>
-            <h1 className="max-w-2xl font-display text-[clamp(4rem,8vw,7rem)] font-bold uppercase leading-[0.88] tracking-[-0.02em]">
-              Food with<br /><span className="text-fire">a point</span><br />of view.
-            </h1>
-            <p className="mt-8 max-w-[510px] text-[19px] leading-[28.5px] text-text-muted">{pageContent.description}</p>
-            <div className="mt-9 flex flex-wrap gap-6">
-              <ActionLink href="#contact">Plan something good</ActionLink>
-              <ActionLink href="#what-we-make" variant="text">See the approach</ActionLink>
-            </div>
-          </div>
-          <EditorialImage src="/placeholder-kitchen.svg" alt="Temporary placeholder for a MoBQue food photograph" width={900} height={700} priority className="aspect-[1.126] w-full object-cover" />
+      <section aria-label="MoBQue highlights" className="bg-fire text-cream">
+        <Container className="grid gap-3 py-5 text-center font-display text-2xl font-bold uppercase leading-none sm:grid-cols-3 sm:py-6 sm:text-3xl">
+          <p>Family-run.</p><p>Food-focused.</p><p>Personally delivered.</p>
         </Container>
       </section>
 
-      <section id="approach" className="bg-charcoal py-[54px] text-cream sm:py-20">
-        <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-[68px]">
-          <SectionHeading eyebrow="01 / The approach" headingClassName="text-cream">Make room for the good stuff.</SectionHeading>
-          <div className="max-w-2xl space-y-6 text-[19px] leading-[28.5px] text-text-light">
-            <p>MoBQue is a provisional catering concept built around food that feels generous, thoughtful and at home in its setting.</p>
-            <p>From the first idea to the last plate, the details should feel clear, warm and quietly confident. This homepage is the first expression of that direction.</p>
-            <ActionLink href="#what-we-make" variant="text" className="text-cream">Explore the work</ActionLink>
-          </div>
-        </Container>
-      </section>
-
-      <section id="what-we-make" className="border-t border-divider bg-button-cream py-[54px] sm:py-20">
+      <section id="services" className="bg-cream py-16 sm:py-20 lg:py-24">
         <Container>
-          <SectionHeading eyebrow="02 / What we make" className="max-w-3xl">Built around your moment.</SectionHeading>
-          <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-6 lg:gap-6">
-            <EditorialCard eyebrow="01" title="Gatherings" description={<p>Menus with a sense of occasion, shaped for the people around the table.</p>} visual={<VisualPlaceholder label="Shared tables" tone="dark" className="mb-6 min-h-56" />} />
-            <EditorialCard eyebrow="02" title="Work days" description={<p>Food that keeps a room moving, from first coffee to the final shared plate.</p>} visual={<VisualPlaceholder label="Good energy" tone="red" className="mb-6 min-h-56" />} />
-            <EditorialCard eyebrow="03" title="Good ideas" description={<p>Flexible support for a launch, a celebration or a reason still taking shape.</p>} visual={<VisualPlaceholder label="Fresh thinking" tone="light" className="mb-6 min-h-56" />} />
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <Reveal><SectionHeading eyebrow="Catering services" className="max-w-3xl">Your people. Your kind of gathering.</SectionHeading></Reveal>
+            <Reveal delay={80}><ActionLink href="#gallery" variant="text" className="shrink-0">Explore all services</ActionLink></Reveal>
+          </div>
+          <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-6 lg:mt-16">
+            {services.map((service) => (
+              <Reveal key={service.number} delay={Number(service.number) * 80}><article className="border-t-4 border-fire pt-4">
+                <p className="mb-5 text-lg font-bold leading-none text-fire">{service.number}</p>
+                <EditorialImage src={service.image} alt={service.alt} width={1200} height={800} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[1.35] w-full" />
+                <h2 className="mt-6 max-w-sm font-display text-3xl font-bold uppercase leading-[0.95]">{service.title}</h2>
+                <p className="mt-4 max-w-sm text-[17px] leading-[24.65px] text-text-muted">{service.description}</p>
+              </article></Reveal>
+            ))}
           </div>
         </Container>
       </section>
 
-      <MediaText image={{ src: "/placeholder-kitchen.svg", alt: "Temporary placeholder for a MoBQue kitchen photograph", width: 900, height: 700 }} reverse>
-        <SectionHeading eyebrow="03 / The detail">The feeling is in the details.</SectionHeading>
-        <p className="mt-7 max-w-xl text-[19px] leading-[28.5px] text-text-muted">The right menu, the right rhythm, the right amount of surprise. We are building a catering experience that is as considered as it is easy to be around.</p>
-        <ActionLink href="#contact" variant="text" className="mt-8">Start with a conversation</ActionLink>
-      </MediaText>
-
-      <CallToAction title="Have a moment worth making more of?" description="Tell us what you are planning. The details can come later." action={{ label: "Get in touch", href: "#contact" }} />
-
-      <section id="contact" className="bg-cream py-[54px] sm:py-20">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:gap-20">
-          <SectionHeading eyebrow="04 / Contact">Let&apos;s make a plan.</SectionHeading>
-          <div className="max-w-xl text-[19px] leading-[28.5px] text-text-muted">
-            <p>This is a provisional homepage, so contact details and booking flows are intentionally not published yet.</p>
-            <p className="mt-6">When the business details are confirmed, this section is ready to connect to the approved contact pathway.</p>
+      <section id="about" className="bg-charcoal py-16 text-cream sm:py-20 lg:py-24">
+        <Container className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          <Reveal><EditorialImage src="/pexels-magda-ehlers-pexels-34256178.jpg" alt="MoBQue catering trailer ready for service" width={1400} height={1000} sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[1.2] w-full" /></Reveal>
+          <div>
+            <Reveal><SectionHeading eyebrow="About MoBQue" headingClassName="text-cream">A familiar face. A safe pair of hands.</SectionHeading></Reveal>
+            <Reveal delay={80}><div className="mt-7 max-w-xl space-y-5 text-[18px] leading-[27px] text-text-light sm:text-[19px] sm:leading-[28.5px]">
+              <p>MoBQue is a catering team built around generous food, clear thinking and the kind of service that lets hosts stay present.</p>
+              <p>From first conversation to final plate, we keep the details considered and the experience easy to be around.</p>
+            </div></Reveal>
+            <Reveal delay={160}><ActionLink href="#contact" variant="text" className="mt-8 text-cream">Learn more about us</ActionLink></Reveal>
           </div>
         </Container>
       </section>
+
+      <section id="gallery" className="bg-charcoal text-cream">
+        <Container className="border-t border-text-light/30 py-16 sm:py-20 lg:py-24">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <Reveal><SectionHeading eyebrow="Gallery" headingClassName="text-cream">A taste of what we do.</SectionHeading></Reveal>
+            <Reveal delay={80}><ActionLink href="#contact" variant="text" className="shrink-0 text-cream">Explore the full gallery</ActionLink></Reveal>
+          </div>
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:mt-16 lg:grid-cols-6">
+            {gallery.map((item) => (
+              <Reveal key={item.image} delay={gallery.indexOf(item) * 80}><figure className="group relative overflow-hidden">
+                <EditorialImage src={item.image} alt={item.alt} width={1200} height={800} sizes="(min-width: 640px) 33vw, 50vw" className="aspect-[1.15] w-full transition-transform duration-500 group-hover:scale-105" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/80 to-transparent px-4 pb-3 pt-8 text-xs font-bold uppercase tracking-[0.08em] text-cream">{item.caption}</figcaption>
+              </figure></Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <CallToAction id="contact" title="Good food starts with a conversation." description="Tell us what you are planning and we will help shape the right food, rhythm and service around it." action={{ label: "Make a catering enquiry", href: "#contact" }} />
     </main>
   );
 }

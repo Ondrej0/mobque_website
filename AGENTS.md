@@ -28,6 +28,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Use Tailwind CSS with centralised theme variables and semantic design tokens.
 - Ensure responsive mobile, tablet, and desktop behaviour. Make responsive decisions independently where the design specification does not define them, while retaining the approved identity.
+- Section labels are descriptive only; do not reintroduce numerical prefixes or slash separators (for example, use `Catering services`, not `01 / Catering services`).
+
+## Motion
+
+- Reuse `src/components/ui/Reveal.tsx` for restrained one-shot scroll reveals instead of creating page-specific animation systems.
+- Keep motion to subtle fade-and-rise transitions with centralised timing and distance tokens in `src/app/globals.css`; use light stagger delays only for related groups.
+- Preserve content visibility without JavaScript, respect `prefers-reduced-motion`, and avoid parallax, scroll hijacking, bouncing, excessive scaling or repeated motion.
 
 ## Accessibility
 
