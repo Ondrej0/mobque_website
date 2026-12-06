@@ -8,7 +8,7 @@ import { ActionLink } from "@/components/ui/ActionLink";
 const navigation = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Menus", href: "/#services" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Contact Us", href: "/contact" },

@@ -48,7 +48,7 @@ export default function Home() {
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <Reveal><SectionHeading eyebrow="Catering services" className="max-w-3xl">Your people. Your kind of gathering.</SectionHeading></Reveal>
-            <Reveal delay={80}><ActionLink href="#gallery" variant="text" className="shrink-0">Explore all services</ActionLink></Reveal>
+            <Reveal delay={80}><ActionLink href="/services" variant="text" className="shrink-0">Explore all services</ActionLink></Reveal>
           </div>
           <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-6 lg:mt-16">
             {services.map((service) => (

@@ -16,7 +16,7 @@ export function Footer() {
         <div className="sm:text-right">
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium sm:justify-end">
             <Link href="/about" className="hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire">About Us</Link>
-            <Link href="/#services" className="hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire">Services</Link>
+            <Link href="/services" className="hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire">Services</Link>
             <Link href="/#gallery" className="hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire">Gallery</Link>
             <Link href="/contact" className="hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire">Contact Us</Link>
           </nav>
