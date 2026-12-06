@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useState } from "react";
 import { EditorialImage } from "@/components/ui/EditorialImage";
+import { FilterTabs } from "@/components/ui/FilterTabs";
 import type { CateringMenu } from "@/content/menus";
 
 type MenuExperienceProps = {
@@ -11,7 +12,6 @@ type MenuExperienceProps = {
 
 export function MenuExperience({ menus, initialMenuId }: MenuExperienceProps) {
   const [selectedMenuId, setSelectedMenuId] = useState(initialMenuId);
-  const tabsRef = useRef<Array<HTMLAnchorElement | null>>([]);
   const selectedMenu = menus.find((menu) => menu.id === selectedMenuId) ?? menus[0];
 
   function selectMenu(menuId: string) {
@@ -22,15 +22,6 @@ export function MenuExperience({ menus, initialMenuId }: MenuExperienceProps) {
     window.history.pushState(null, "", url);
   }
 
-  function handleKeyDown(event: KeyboardEvent<HTMLAnchorElement>, index: number) {
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? menus.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + menus.length) % menus.length;
-    const nextMenu = menus[nextIndex];
-    selectMenu(nextMenu.id);
-    tabsRef.current[nextIndex]?.focus();
-  }
-
   return (
     <section className="bg-cream py-12 sm:py-16 lg:py-20" aria-labelledby="menu-selector-heading">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[54px]">
@@ -38,28 +29,9 @@ export function MenuExperience({ menus, initialMenuId }: MenuExperienceProps) {
         <h2 id="menu-selector-heading" className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold uppercase leading-[0.94]">Food for your kind of gathering.</h2>
         <p className="mt-5 max-w-2xl text-[17px] leading-[24.65px] text-text-muted">The menus below are examples while we finalise MoBQue&apos;s catering offering. Talk to us about the food that will suit your event.</p>
 
-        <nav className="mt-10 overflow-x-auto border-y border-divider" aria-label="Catering menus">
-          <div className="flex min-w-max" role="tablist" aria-label="Menu selection">
-            {menus.map((menu, index) => {
-              const isSelected = menu.id === selectedMenu.id;
-              return <a
-                key={menu.id}
-                ref={(element) => { tabsRef.current[index] = element; }}
-                href={`/menus?menu=${menu.id}#menu-display`}
-                id={`menu-${menu.id}`}
-                role="tab"
-                aria-selected={isSelected}
-                aria-controls="menu-display"
-                tabIndex={isSelected ? 0 : -1}
-                onClick={(event) => { event.preventDefault(); selectMenu(menu.id); }}
-                onKeyDown={(event) => handleKeyDown(event, index)}
-                className={`border-r border-divider px-5 py-5 text-left font-display text-2xl font-bold uppercase leading-none transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-fire sm:px-7 sm:text-3xl ${isSelected ? "bg-fire text-cream" : "text-charcoal hover:bg-charcoal hover:text-cream"}`}
-              >{menu.name}</a>;
-            })}
-          </div>
-        </nav>
+        <div className="mt-10"><FilterTabs items={menus.map((menu) => ({ id: menu.id, label: menu.name, href: `/menus?menu=${menu.id}#menu-display` }))} selectedId={selectedMenu.id} label="Catering menus" controls="menu-display" onSelect={selectMenu} /></div>
 
-        <div id="menu-display" role="tabpanel" aria-labelledby={`menu-${selectedMenu.id}`} tabIndex={-1} className="scroll-mt-8 pt-12 sm:pt-16">
+        <div id="menu-display" role="tabpanel" aria-labelledby={`menu-display-tab-${selectedMenu.id}`} tabIndex={-1} className="scroll-mt-8 pt-12 sm:pt-16">
           <div className="border-t-4 border-fire pt-4">
             <p className="text-sm font-bold uppercase text-fire">Sample menu</p>
             <h2 className="mt-3 font-display text-[clamp(3rem,6vw,5.5rem)] font-bold uppercase leading-[0.94]">{selectedMenu.name}</h2>
