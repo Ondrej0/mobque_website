@@ -9,7 +9,7 @@ const navigation = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Menus", href: "/#services" },
+  { label: "Menus", href: "/menus" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
