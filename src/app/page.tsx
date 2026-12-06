@@ -85,7 +85,7 @@ export default function Home() {
           </div>
           <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:mt-16 lg:grid-cols-6">
             {gallery.map((item) => (
-              <Reveal key={item.image} delay={gallery.indexOf(item) * 80}><figure className="group relative overflow-hidden">
+              <Reveal key={item.image} delay={gallery.indexOf(item) * 80}><figure className="group relative overflow-hidden rounded-[var(--image-radius)] [box-shadow:var(--image-shadow)]">
                 <EditorialImage src={item.image} alt={item.alt} width={1200} height={800} sizes="(min-width: 640px) 33vw, 50vw" className="aspect-[1.15] w-full transition-transform duration-500 group-hover:scale-105" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/80 to-transparent px-4 pb-3 pt-8 text-xs font-bold uppercase tracking-[0.08em] text-cream">{item.caption}</figcaption>
               </figure></Reveal>

@@ -339,7 +339,7 @@ No explicit input focus, filled, error, success, disabled or validation appearan
 - No perimeter border around the complete group.
 - Red top rules appear in repeated item treatments.
 - Accent numbering uses red.
-- Images have square corners.
+- Images use a restrained rounded treatment and soft shadow.
 - Titles use Barlow Condensed Bold.
 - Descriptions use DM Sans with muted text colours.
 
@@ -424,7 +424,7 @@ The red and cream button appearances are contextual colour treatments, not confi
 | Property | Evidence |
 |---|---|
 | General radius | `0` |
-| Images | `0` |
+| Content images | `6` |
 | Form controls | `0` |
 | Most buttons | `0` |
 | Exception | One submit-button instance uses `2` |
@@ -449,7 +449,8 @@ Some layers retain a Figma stroke-weight property of `1` while having an empty s
 
 **Confirmed:**
 
-- No drop shadows.
+- Content-image shadow: `0 8px 24px rgb(25 27 27 / 16%)`.
+- No drop shadows on other interface elements.
 - No inner shadows.
 - No blur effects.
 - No gradient fills.
@@ -467,7 +468,8 @@ Backgrounds are flat cream, charcoal or red. Photography supplies most of the vi
 - Rotation: `0`.
 - Exposure, contrast, saturation, temperature, tint, highlights and shadows adjustments: all `0`.
 - No custom image-transform offset is recorded.
-- No rounded corners or image shadows.
+- Content-image corners: `6` radius.
+- Content-image shadow: `0 8px 24px rgb(25 27 27 / 16%)`.
 - No colour tint or gradient overlay is evidenced.
 
 The logo uses `FIT`, preserving the complete image rather than filling and cropping its bounds.
@@ -531,7 +533,7 @@ The interface is visually restrained despite its strong character: flat surfaces
 3. **DM Sans** provides a quieter, more open supporting voice.
 4. **Large, unfiltered photography** supplies warmth, detail and texture.
 5. **Red rules and compact labels** create editorial emphasis without elaborate decoration.
-6. **Hard edges and absent shadows** keep the visual language graphic rather than elevated or soft.
+6. **Flat interface surfaces with subtly softened photography** add depth without turning the wider interface into elevated cards.
 7. **Generous whitespace** offsets the weight of the headings and imagery.
 
 ### 6.3 Principles to preserve in new work
@@ -543,7 +545,7 @@ These are **inferred continuity principles**, not additional design concepts:
 - Preserve the distinction between the two cream colours and the two reds until their differences are resolved.
 - Maintain the contrast between bold condensed headings and restrained sans-serif supporting text.
 - Keep tracking at the observed zero value.
-- Retain the predominantly square-edged, flat treatment.
+- Retain square-edged, flat interface surfaces; content photography uses the shared `6`-radius, soft-shadow treatment.
 - Use whitespace and rules to separate groups rather than adding decorative card shells.
 - Keep photography visually direct; the existing aesthetic does not rely on filters or overlays.
 - Preserve the sparse, text-based directional-symbol language.

@@ -10,6 +10,8 @@
   --brand-deep-red: #a62b20;
   --brand-divider: #c9c8c2;
   --brand-input-border: #b3b1a9;
+  --image-radius: 6px;
+  --image-shadow: 0 8px 24px rgb(25 27 27 / 16%);
   --motion-duration: 520ms;
   --motion-distance: 16px;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
