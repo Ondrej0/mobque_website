@@ -72,7 +72,7 @@ export default function Home() {
               <p>MoBQue is a catering team built around generous food, clear thinking and the kind of service that lets hosts stay present.</p>
               <p>From first conversation to final plate, we keep the details considered and the experience easy to be around.</p>
             </div></Reveal>
-            <Reveal delay={160}><ActionLink href="#contact" variant="text" className="mt-8 text-cream">Learn more about us</ActionLink></Reveal>
+            <Reveal delay={160}><ActionLink href="/contact" variant="text" className="mt-8 text-cream">Learn more about us</ActionLink></Reveal>
           </div>
         </Container>
       </section>
@@ -81,7 +81,7 @@ export default function Home() {
         <Container className="border-t border-text-light/30 py-16 sm:py-20 lg:py-24">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <Reveal><SectionHeading eyebrow="Gallery" headingClassName="text-cream">A taste of what we do.</SectionHeading></Reveal>
-            <Reveal delay={80}><ActionLink href="#contact" variant="text" className="shrink-0 text-cream">Explore the full gallery</ActionLink></Reveal>
+            <Reveal delay={80}><ActionLink href="/contact" variant="text" className="shrink-0 text-cream">Explore the full gallery</ActionLink></Reveal>
           </div>
           <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:mt-16 lg:grid-cols-6">
             {gallery.map((item) => (
@@ -94,7 +94,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <CallToAction id="contact" title="Good food starts with a conversation." description="Tell us what you are planning and we will help shape the right food, rhythm and service around it." action={{ label: "Make a catering enquiry", href: "#contact" }} />
+      <CallToAction title="Good food starts with a conversation." description="Tell us what you are planning and we will help shape the right food, rhythm and service around it." action={{ label: "Make a catering enquiry", href: "/contact" }} />
     </main>
   );
 }

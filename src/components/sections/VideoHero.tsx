@@ -65,7 +65,7 @@ export function VideoHero() {
           Thoughtful menus, calm delivery and food that gives every gathering its own sense of occasion.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-6">
-          <ActionLink href="#contact">Make a catering enquiry</ActionLink>
+          <ActionLink href="/contact">Make a catering enquiry</ActionLink>
           <ActionLink href="#services" variant="text" className="text-cream">Explore catering services</ActionLink>
         </div>
         {!reducedMotion && (

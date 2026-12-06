@@ -89,7 +89,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <CallToAction id="contact" title="Good food starts with a conversation." description="Tell us what you are planning and we will help shape the right food, rhythm and service around it." action={{ label: "Make a catering enquiry", href: "/#contact" }} />
+      <CallToAction title="Good food starts with a conversation." description="Tell us what you are planning and we will help shape the right food, rhythm and service around it." action={{ label: "Make a catering enquiry", href: "/contact" }} />
     </main>
   );
 }
