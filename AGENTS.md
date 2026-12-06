@@ -7,3 +7,49 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# MoBQue development guidelines
+
+## Design consistency
+
+- Consult [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) before changing UI components, layouts, or visual styles; it is the approved visual-identity source of truth.
+- Centralise design tokens, colours, typography, and reusable styling values. Prefer semantic tokens over repeatedly hardcoded values.
+- Preserve the Fire & Focus aesthetic and do not introduce conflicting styles.
+- Respect the document's evidence labels: distinguish confirmed properties from measured and inferred values. Figma measurements are not automatically fixed CSS requirements.
+
+## Architecture and code quality
+
+- Follow current Next.js App Router and TypeScript guidance. Use Server Components by default; add Client Components only when necessary.
+- Build reusable, composable components; reuse existing ones where appropriate and keep the folder structure logical.
+- Separate content, presentation, and application logic where practical. Apply DRY, SOLID, and separation of concerns without premature abstractions, overengineering, or unnecessary dependencies.
+- Use descriptive names and appropriate TypeScript types.
+
+## Styling and responsiveness
+
+- Use Tailwind CSS with centralised theme variables and semantic design tokens.
+- Ensure responsive mobile, tablet, and desktop behaviour. Make responsive decisions independently where the design specification does not define them, while retaining the approved identity.
+
+## Accessibility
+
+- Use semantic HTML, appropriate heading levels, accessible labels, meaningful alternative text, and sufficient colour contrast.
+- Support keyboard navigation and visible focus states using accessible interaction patterns.
+
+## SEO and performance
+
+- Prioritise technical SEO, performance, and Core Web Vitals.
+- Prefer static generation or server rendering when appropriate; follow Next.js metadata guidance and use Next.js image and font optimisation where suitable.
+- Minimise unnecessary client-side JavaScript.
+
+## Validation and scope
+
+- Run relevant linting, type-checking, and build checks after implementation; fix issues introduced by the change. Do not claim checks passed unless they were run.
+- Communicate significant assumptions, technical decisions, and unresolved issues.
+- The visual identity is approved, but content, page structures, component requirements, and functionality remain undecided. Do not assume or implement unconfirmed requirements; proceed incrementally under user direction.
+
+## Components and page workflow
+
+- Review `src/components/ui/` and `src/components/sections/` before building a page or section. Reuse or extend the primitives there; add a new component only for a real repeated pattern. Their props contain presentation choices, not business content.
+- Read `DESIGN_SYSTEM.md` before changing these components. Keep visual heading style separate from semantic heading level; provide meaningful image alt text and visible link text.
+- For each new indexable page, define approved visible content first. Use `createPageMetadata` from `src/lib/seo/metadata.ts` for its unique title, description, canonical and social tags. Add its path to `siteConfig.indexablePaths` in `src/lib/seo/config.ts` only when the page and production `SITE_URL` are confirmed.
+- The root layout emits `websiteNode` once when indexing is enabled. For an approved page, compose `webPageNode` and, if visible breadcrumbs exist, `breadcrumbNode` from `src/lib/seo/structured-data.ts`; render one page graph through `JsonLd` in `src/components/seo/JsonLd.tsx`. Use the same breadcrumb data for `Breadcrumbs` and its schema. Never invent business, service, review or location data.
+- Check page indexing, sitemap and robots output together. Keep canonical and schema URLs aligned, images optimised, headings logical, links crawlable, and page content server rendered where possible. No SEO step is optional for an indexable page.
