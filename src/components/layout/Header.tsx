@@ -6,12 +6,12 @@ import { Container } from "@/components/ui/Container";
 import { ActionLink } from "@/components/ui/ActionLink";
 
 const navigation = [
-  { label: "Home", href: "#top" },
-  { label: "About Us", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Menus", href: "#services" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/#services" },
+  { label: "Menus", href: "/#services" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "Contact Us", href: "/#contact" },
 ] as const;
 
 export function Header() {
@@ -41,7 +41,7 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <ActionLink href="#contact">Catering enquiry</ActionLink>
+          <ActionLink href="/#contact">Catering enquiry</ActionLink>
         </nav>
         <button
           type="button"
@@ -92,7 +92,7 @@ export function Header() {
                   </Link>
                 ))}
               </div>
-              <ActionLink href="#contact" className="mt-10 w-full sm:w-auto" onClick={() => setIsMenuOpen(false)}>
+              <ActionLink href="/#contact" className="mt-10 w-full sm:w-auto" onClick={() => setIsMenuOpen(false)}>
                 Catering enquiry
               </ActionLink>
             </div>
