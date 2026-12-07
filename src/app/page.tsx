@@ -6,6 +6,7 @@ import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { VideoHero } from "@/components/sections/VideoHero";
 import { CallToAction } from "@/components/sections/CallToAction";
+import { ImageCarousel, type ImageCarouselItem } from "@/components/ui/ImageCarousel";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { schemaGraph, webPageNode } from "@/lib/seo/structured-data";
@@ -22,13 +23,13 @@ const services = [
 ] as const;
 
 const gallery = [
-  { image: "/pexels-enginakyurt-5374420.jpg", alt: "Burgers prepared for a catering event", caption: "Food" },
-  { image: "/pexels-isabella-rubie-297239025-14064592.jpg", alt: "Freshly prepared food being served", caption: "Gatherings" },
-  { image: "/pexels-magda-ehlers-pexels-34256178.jpg", alt: "Catering trailer at an outdoor event", caption: "On the road" },
-  { image: "/pexels-sheelu-cyriac-1146481451-25068361.jpg", alt: "A generous plate prepared for guests", caption: "Menus" },
-  { image: "/pexels-thisismitchhere-17201458.jpg", alt: "Food close-up from a catering service", caption: "Details" },
-  { image: "/pexels-zubephotography-40864108.jpg", alt: "A prepared dish ready to share", caption: "The table" },
-] as const;
+  { id: "food", src: "/pexels-enginakyurt-5374420.jpg", width: 6557, height: 4371, alt: "Burgers prepared for a catering event", caption: "Food" },
+  { id: "gatherings", src: "/pexels-isabella-rubie-297239025-14064592.jpg", width: 6720, height: 4480, alt: "Freshly prepared food being served", caption: "Gatherings" },
+  { id: "on-the-road", src: "/pexels-magda-ehlers-pexels-34256178.jpg", width: 7705, height: 5139, alt: "Catering trailer at an outdoor event", caption: "On the road" },
+  { id: "menus", src: "/pexels-sheelu-cyriac-1146481451-25068361.jpg", width: 4132, height: 5509, alt: "A generous plate prepared for guests", caption: "Menus" },
+  { id: "details", src: "/pexels-thisismitchhere-17201458.jpg", width: 9999, height: 14999, alt: "Food close-up from a catering service", caption: "Details" },
+  { id: "the-table", src: "/pexels-zubephotography-40864108.jpg", width: 5595, height: 4000, alt: "A prepared dish ready to share", caption: "The table" },
+] as const satisfies readonly ImageCarouselItem[];
 
 export const metadata: Metadata = createPageMetadata({ path: "/", title: pageContent.title, description: pageContent.description });
 
@@ -81,16 +82,9 @@ export default function Home() {
         <Container className="border-t border-text-light/30 py-16 sm:py-20 lg:py-24">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <Reveal><SectionHeading eyebrow="Gallery" headingClassName="text-cream">A taste of what we do.</SectionHeading></Reveal>
-            <Reveal delay={80}><ActionLink href="/contact" variant="text" className="shrink-0 text-cream">Explore the full gallery</ActionLink></Reveal>
+            <Reveal delay={80}><ActionLink href="/gallery" variant="text" className="shrink-0 text-cream">Explore the full gallery</ActionLink></Reveal>
           </div>
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:mt-16 lg:grid-cols-6">
-            {gallery.map((item) => (
-              <Reveal key={item.image} delay={gallery.indexOf(item) * 80}><figure className="group relative overflow-hidden rounded-[var(--image-radius)] [box-shadow:var(--image-shadow)]">
-                <EditorialImage src={item.image} alt={item.alt} width={1200} height={800} sizes="(min-width: 640px) 33vw, 50vw" className="aspect-[1.15] w-full transition-transform duration-500 group-hover:scale-105" />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/80 to-transparent px-4 pb-3 pt-8 text-xs font-bold uppercase tracking-[0.08em] text-cream">{item.caption}</figcaption>
-              </figure></Reveal>
-            ))}
-          </div>
+          <Reveal delay={160} className="mt-8 sm:mt-10"><ImageCarousel items={gallery} label="A taste of what we do" /></Reveal>
         </Container>
       </section>
 

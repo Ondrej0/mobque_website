@@ -66,7 +66,7 @@ export function VideoHero() {
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-6">
           <ActionLink href="/contact">Make a catering enquiry</ActionLink>
-          <ActionLink href="#services" variant="inverse">Explore catering services</ActionLink>
+          <ActionLink href="/services" variant="inverse">Explore catering services</ActionLink>
         </div>
         {!reducedMotion && (
           <button type="button" onClick={togglePlayback} className="mt-8 w-fit text-xs font-bold uppercase tracking-[0.08em] text-cream underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire">

@@ -7,6 +7,7 @@
   --brand-text-muted: #565955;
   --brand-text-light: #cccac4;
   --brand-button-cream: #f7f2e8;
+  --brand-button-cream-hover: #e9e3d8;
   --brand-deep-red: #a62b20;
   --brand-divider: #c9c8c2;
   --brand-input-border: #b3b1a9;
@@ -15,6 +16,11 @@
   --motion-duration: 520ms;
   --motion-distance: 16px;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --carousel-max-width: 520px;
+  --carousel-slide-width: min(72%, var(--carousel-max-width));
+  --carousel-duration: 650ms;
+  --carousel-radius: 10px;
+  --carousel-shadow: 0 16px 36px rgb(0 0 0 / 25%);
 }
 
 @theme inline {
@@ -24,6 +30,7 @@
   --color-text-muted: var(--brand-text-muted);
   --color-text-light: var(--brand-text-light);
   --color-button-cream: var(--brand-button-cream);
+  --color-button-cream-hover: var(--brand-button-cream-hover);
   --color-deep-red: var(--brand-deep-red);
   --color-divider: var(--brand-divider);
   --color-input-border: var(--brand-input-border);
@@ -41,7 +48,37 @@ body {
 .reveal { transition: opacity var(--motion-duration) var(--motion-ease), transform var(--motion-duration) var(--motion-ease); transition-delay: var(--reveal-delay, 0ms); }
 .reveal-hidden { opacity: 0; transform: translateY(var(--motion-distance)); }
 .reveal-visible { opacity: 1; transform: translateY(0); }
+
+.image-carousel { min-width: 0; }
+.image-carousel__stage { position: relative; isolation: isolate; overflow: hidden; }
+.image-carousel .swiper { padding: 24px 0 32px; overflow: visible; }
+.image-carousel .swiper-wrapper { align-items: center; }
+.image-carousel .swiper-slide { width: var(--carousel-slide-width); height: auto; cursor: pointer; }
+.image-carousel .swiper-wrapper, .image-carousel .swiper-slide { transition-timing-function: var(--motion-ease); }
+.image-carousel__card { position: relative; overflow: hidden; border-radius: var(--carousel-radius); box-shadow: var(--carousel-shadow); }
+.image-carousel__image { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; user-select: none; }
+.image-carousel__card::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 30%); pointer-events: none; transition: opacity var(--carousel-duration) var(--motion-ease); }
+.swiper-slide-active .image-carousel__card::after { opacity: 0; }
+.image-carousel__caption { position: absolute; z-index: 1; inset: auto 0 0; padding: 36px 20px 18px; background: linear-gradient(transparent, rgb(0 0 0 / 78%)); color: var(--brand-cream); font-family: var(--font-barlow-condensed), sans-serif; font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 700; line-height: 1.1; }
+.image-carousel__arrow { position: absolute; z-index: 2; top: 50%; display: grid; place-items: center; width: 44px; height: 52px; transform: translateY(-50%); color: currentColor; cursor: pointer; transition: color 200ms; }
+.image-carousel__arrow svg { width: 16px; height: 30px; filter: drop-shadow(0 1px 3px rgb(0 0 0 / 50%)); }
+.image-carousel__arrow--previous { left: 0; }
+.image-carousel__arrow--next { right: 0; }
+.image-carousel__selectors { display: flex; flex-wrap: wrap; justify-content: center; margin-top: -8px; }
+.image-carousel__selector { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.image-carousel__selector span { display: block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.35; transition: opacity 200ms, background-color 200ms; }
+.image-carousel__selector[aria-current="true"] span { opacity: 1; background: var(--brand-fire); }
+.image-carousel button:focus-visible { outline: 2px solid var(--brand-fire); outline-offset: 3px; }
+.image-carousel[data-ready="false"] .image-carousel__arrow, .image-carousel[data-ready="false"] .image-carousel__selectors { display: none; }
+.image-carousel .swiper:not(.swiper-initialized) { overflow-x: auto; }
+.image-carousel .swiper:not(.swiper-initialized) .swiper-wrapper { gap: 16px; }
+.image-carousel .swiper:not(.swiper-initialized) .swiper-slide[aria-hidden="true"] { display: none; }
+@media (hover: hover) {
+  .image-carousel__arrow:hover { color: var(--brand-fire); }
+  .image-carousel__selector:hover span { opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .image-carousel *, .image-carousel *::after { transition-duration: 0ms !important; }
   .reveal { transition: none; }
   .reveal-hidden, .reveal-visible { opacity: 1; transform: none; }
 }
