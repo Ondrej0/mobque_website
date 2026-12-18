@@ -10,7 +10,7 @@ export function Footer() {
             MoBQue<span className="text-fire">.</span>
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-6 text-text-muted">
-            Great food, reliable service and catering that feels at home in its setting.
+            Family-run event catering across the South West of England since the early 1980s.
           </p>
         </div>
         <div className="sm:text-right">
@@ -20,7 +20,7 @@ export function Footer() {
             <Link href="/gallery" className="hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire">Gallery</Link>
             <Link href="/contact" className="hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire">Contact Us</Link>
           </nav>
-          <p className="mt-4 text-xs text-text-muted sm:text-right">© {new Date().getFullYear()} MoBQue</p>
+          <p className="mt-4 text-xs text-text-muted sm:text-right">© {new Date().getFullYear()} Mo-B-Que</p>
         </div>
       </Container>
     </footer>

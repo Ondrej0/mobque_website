@@ -1,64 +1,62 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { CallToAction } from "@/components/sections/CallToAction";
+import { EditorialCard } from "@/components/sections/EditorialCard";
+import { VideoHero } from "@/components/sections/VideoHero";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EditorialImage } from "@/components/ui/EditorialImage";
+import { ImageCarousel } from "@/components/ui/ImageCarousel";
 import { Reveal } from "@/components/ui/Reveal";
-import { VideoHero } from "@/components/sections/VideoHero";
-import { CallToAction } from "@/components/sections/CallToAction";
-import { ImageCarousel, type ImageCarouselItem } from "@/components/ui/ImageCarousel";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { cateringEnquiry, services } from "@/content/catering";
+import { allGalleryPhotographs } from "@/content/gallery";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { schemaGraph, webPageNode } from "@/lib/seo/structured-data";
 
 const pageContent = {
-  title: "Great food. Reliable service.",
-  description: "MoBQue brings thoughtful menus, calm delivery and food that gives every gathering its own sense of occasion.",
+  path: "/",
+  title: "Street Food & Event Catering in South West England",
+  description: "Mo-B-Que is a family-run event caterer with over 40 years of experience serving street food at sporting venues, festivals and outdoor events across the South West.",
 };
 
-const services = [
-  { number: "01", title: "Corporate and workplace catering", description: "Food that keeps teams well-fed, focused and ready for the next good idea.", image: "/pexels-enginakyurt-5374420.jpg", alt: "Close-up of burgers prepared for a gathering" },
-  { number: "02", title: "Event catering", description: "A generous, considered menu for celebrations, launches and everything worth bringing people together for.", image: "/pexels-sheelu-cyriac-1146481451-25068361.jpg", alt: "A plated breakfast spread prepared for guests" },
-  { number: "03", title: "On-site catering", description: "Flexible food service, delivered with a practical approach and a little bit of theatre.", image: "/pexels-magda-ehlers-pexels-34256178.jpg", alt: "A catering trailer ready for service" },
-] as const;
+export const metadata: Metadata = createPageMetadata(pageContent);
 
-const gallery = [
-  { id: "food", src: "/pexels-enginakyurt-5374420.jpg", width: 6557, height: 4371, alt: "Burgers prepared for a catering event", caption: "Food" },
-  { id: "gatherings", src: "/pexels-isabella-rubie-297239025-14064592.jpg", width: 6720, height: 4480, alt: "Freshly prepared food being served", caption: "Gatherings" },
-  { id: "on-the-road", src: "/pexels-magda-ehlers-pexels-34256178.jpg", width: 7705, height: 5139, alt: "Catering trailer at an outdoor event", caption: "On the road" },
-  { id: "menus", src: "/pexels-sheelu-cyriac-1146481451-25068361.jpg", width: 4132, height: 5509, alt: "A generous plate prepared for guests", caption: "Menus" },
-  { id: "details", src: "/pexels-thisismitchhere-17201458.jpg", width: 9999, height: 14999, alt: "Food close-up from a catering service", caption: "Details" },
-  { id: "the-table", src: "/pexels-zubephotography-40864108.jpg", width: 5595, height: 4000, alt: "A prepared dish ready to share", caption: "The table" },
-] as const satisfies readonly ImageCarouselItem[];
-
-export const metadata: Metadata = createPageMetadata({ path: "/", title: pageContent.title, description: pageContent.description });
+const homeServices = [...services].sort((a, b) => a.feature.order - b.feature.order);
 
 export default function Home() {
   return (
     <main id="top">
-      <JsonLd data={schemaGraph(webPageNode({ path: "/", name: pageContent.title, description: pageContent.description }))} />
+      <JsonLd data={schemaGraph(webPageNode({ ...pageContent, name: pageContent.title }))} />
       <VideoHero />
 
-      <section aria-label="MoBQue highlights" className="bg-fire text-cream">
-        <Container className="grid gap-3 py-5 text-center font-display text-2xl font-bold uppercase leading-none sm:grid-cols-3 sm:py-6 sm:text-3xl">
-          <p>Family-run.</p><p>Food-focused.</p><p>Personally delivered.</p>
+      <section aria-label="Mo-B-Que highlights" className="bg-fire text-cream">
+        <Container className="grid items-center gap-3 py-5 text-center font-display text-2xl font-bold uppercase leading-none sm:grid-cols-3 sm:py-6 lg:text-3xl">
+          <p>Family-run.</p>
+          <p>Over 40 years.</p>
+          <p>South West England.</p>
         </Container>
       </section>
 
       <section id="services" className="bg-cream py-16 sm:py-20 lg:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <Reveal><SectionHeading eyebrow="Catering services" className="max-w-3xl">Your people. Your kind of gathering.</SectionHeading></Reveal>
-            <Reveal delay={80}><ActionLink href="/services" variant="text" className="shrink-0">Explore all services</ActionLink></Reveal>
+            <Reveal><SectionHeading eyebrow="Catering services" className="max-w-3xl">Street food for race days, festivals and shows.</SectionHeading></Reveal>
+            <Reveal delay={80}><ActionLink href="/services" variant="text" className="whitespace-nowrap">Explore all services</ActionLink></Reveal>
           </div>
-          <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-6 lg:mt-16">
-            {services.map((service) => (
-              <Reveal key={service.number} delay={Number(service.number) * 80}><article className="border-t-4 border-fire pt-4">
-                <p className="mb-5 text-lg font-bold leading-none text-fire">{service.number}</p>
-                <EditorialImage src={service.image} alt={service.alt} width={1200} height={800} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[1.35] w-full" />
-                <h2 className="mt-6 max-w-sm font-display text-3xl font-bold uppercase leading-[0.95]">{service.title}</h2>
-                <p className="mt-4 max-w-sm text-[17px] leading-[24.65px] text-text-muted">{service.description}</p>
-              </article></Reveal>
+          <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-x-6 lg:mt-16 lg:gap-y-12">
+            {homeServices.map(({ id, title, feature }, index) => (
+              <Reveal key={id} delay={(index % 3) * 80}>
+                <EditorialCard
+                  image={{ src: feature.src, alt: feature.alt, width: 1200, height: 800, sizes: "(min-width: 768px) 33vw, 100vw" }}
+                  title={
+                    <a href={`/services#${id}`} className="hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire">
+                      {feature.title ?? title}&nbsp;<span aria-hidden="true" className="text-fire">→</span>
+                    </a>
+                  }
+                  description={feature.summary}
+                />
+              </Reveal>
             ))}
           </div>
         </Container>
@@ -66,14 +64,18 @@ export default function Home() {
 
       <section id="about" className="bg-charcoal py-16 text-cream sm:py-20 lg:py-24">
         <Container className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-          <Reveal><EditorialImage src="/pexels-magda-ehlers-pexels-34256178.jpg" alt="MoBQue catering trailer ready for service" width={1400} height={1000} sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[1.2] w-full" /></Reveal>
+          <Reveal>
+            <EditorialImage src="/pexels-thisismitchhere-17201458.jpg" alt="A server at the hatch of a red and white coffee trailer" width={1400} height={1000} sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[1.2] w-full" />
+          </Reveal>
           <div>
-            <Reveal><SectionHeading eyebrow="About MoBQue" headingClassName="text-cream">A familiar face. A safe pair of hands.</SectionHeading></Reveal>
-            <Reveal delay={80}><div className="mt-7 max-w-xl space-y-5 text-[18px] leading-[27px] text-text-light sm:text-[19px] sm:leading-[28.5px]">
-              <p>MoBQue is a catering team built around generous food, clear thinking and the kind of service that lets hosts stay present.</p>
-              <p>From first conversation to final plate, we keep the details considered and the experience easy to be around.</p>
-            </div></Reveal>
-            <Reveal delay={160}><ActionLink href="/contact" variant="text" className="mt-8 text-cream">Learn more about us</ActionLink></Reveal>
+            <Reveal><SectionHeading eyebrow="About Mo-B-Que" inverse>In the family since the early 1980s.</SectionHeading></Reveal>
+            <Reveal delay={80}>
+              <div className="mt-7 max-w-xl space-y-5 text-lg text-text-light sm:text-[19px]">
+                <p>Mark founded Mo-B-Que and still works alongside his sons, Alex and Harry. Together with our catering team, we feed crowds across the South West of England.</p>
+                <p>At Bath City Football Club, we’ve been the principal caterers for over 25 years. We know just how many people want something to eat when the half-time whistle blows.</p>
+              </div>
+            </Reveal>
+            <Reveal delay={160}><ActionLink href="/about" variant="textInverse" className="mt-8">Read our family story</ActionLink></Reveal>
           </div>
         </Container>
       </section>
@@ -81,14 +83,14 @@ export default function Home() {
       <section id="gallery" className="bg-cream text-charcoal">
         <Container className="py-16 sm:py-20 lg:py-24">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <Reveal><SectionHeading eyebrow="Gallery">A taste of what we do.</SectionHeading></Reveal>
-            <Reveal delay={80}><ActionLink href="/gallery" variant="text" className="shrink-0">Explore the full gallery</ActionLink></Reveal>
+            <Reveal><SectionHeading eyebrow="Gallery">Food on the move.</SectionHeading></Reveal>
+            <Reveal delay={80}><ActionLink href="/gallery" variant="text">Explore the full gallery</ActionLink></Reveal>
           </div>
-          <Reveal delay={160} className="mt-8 sm:mt-10"><ImageCarousel items={gallery} label="A taste of what we do" /></Reveal>
+          <Reveal delay={160} className="mt-8 sm:mt-10"><ImageCarousel items={allGalleryPhotographs} label="Food and mobile catering" /></Reveal>
         </Container>
       </section>
 
-      <CallToAction title="Good food starts with a conversation." description="Tell us what you are planning and we will help shape the right food, rhythm and service around it." action={{ label: "Make a catering enquiry", href: "/contact" }} />
+      <CallToAction {...cateringEnquiry} />
     </main>
   );
 }

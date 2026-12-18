@@ -75,7 +75,7 @@ export function GalleryExperience({ albums, initialAlbumId }: GalleryExperienceP
     <section className="bg-cream py-12 sm:py-16 lg:py-20" aria-labelledby="gallery-selector-heading">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[54px]">
         <p className="text-sm font-bold uppercase text-fire">Explore the gallery</p>
-        <h2 id="gallery-selector-heading" className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold uppercase leading-[0.94]">Moments around the table.</h2>
+        <h2 id="gallery-selector-heading" className="mt-3 mb-8 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold uppercase leading-[0.94]">Food and mobile catering.</h2>
         <FilterTabs
           items={[{ id: allPhotosId, label: "All photos", href: "/gallery?album=all#gallery-display" }, ...albums.map((album) => ({ id: album.id, label: album.title, href: `/gallery?album=${album.id}#gallery-display` }))]}
           selectedId={selectedAlbum.id}

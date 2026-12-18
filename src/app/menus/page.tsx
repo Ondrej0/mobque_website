@@ -7,12 +7,13 @@ import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { findCateringMenu, orderedCateringMenus } from "@/content/menus";
+import { cateringEnquiry } from "@/content/catering";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { schemaGraph, webPageNode } from "@/lib/seo/structured-data";
 
 const pageContent = {
-  title: "Catering Menus",
-  description: "Explore MoBQue's provisional catering menus and talk to the team about food that suits your gathering.",
+  title: "Sample Event Catering Menus",
+  description: "Browse sample street food menus and tell Mo-B-Que about your event, expected numbers and serving times.",
 };
 
 export const metadata: Metadata = createPageMetadata({
@@ -34,8 +35,8 @@ export default async function MenusPage({ searchParams }: { searchParams: Promis
       <section className="bg-charcoal py-12 text-cream sm:py-16 lg:py-20">
         <Container className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
-            <Reveal><SectionHeading as="h1" eyebrow="Our menus" headingClassName="text-cream" className="max-w-2xl">Good food. Something for everyone.</SectionHeading></Reveal>
-            <Reveal delay={80}><p className="mt-7 max-w-xl text-[18px] leading-[27px] text-text-light sm:text-[19px] sm:leading-[28.5px]">From an early breakfast to a busy event, we shape generous food around the people you are bringing together.</p></Reveal>
+            <Reveal><SectionHeading as="h1" eyebrow="Sample menus" inverse className="max-w-2xl">Street food for event days.</SectionHeading></Reveal>
+            <Reveal delay={80}><p className="mt-7 max-w-xl text-[18px] leading-[27px] text-text-light sm:text-[19px] sm:leading-[28.5px]">A race day crowd may have just a few minutes to grab a bite. A security team might eat in shifts. Who are you feeding, and how much time will they have?</p></Reveal>
           </div>
           <Reveal delay={80}><EditorialImage src="/pexels-enginakyurt-5374420.jpg" alt="A selection of burgers freshly prepared for catering guests" width={1400} height={1000} priority sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[1.25] w-full" /></Reveal>
         </Container>
@@ -45,15 +46,15 @@ export default async function MenusPage({ searchParams }: { searchParams: Promis
 
       <section className="bg-charcoal py-16 text-cream sm:py-20 lg:py-24">
         <Container className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <Reveal><EditorialImage src="/pexels-isabella-rubie-297239025-14064592.jpg" alt="Freshly prepared food being served at a catering event" width={1400} height={1000} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[1.2] w-full" /></Reveal>
+          <Reveal><EditorialImage src="/pexels-isabella-rubie-297239025-14064592.jpg" alt="A hand holding a toasted sandwich with a melted cheese filling" width={1400} height={1000} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[1.2] w-full" /></Reveal>
           <div>
-            <Reveal><SectionHeading eyebrow="Dietary requirements" headingClassName="text-cream" className="max-w-2xl">Let&apos;s talk through the details.</SectionHeading></Reveal>
-            <Reveal delay={80}><p className="mt-7 max-w-xl text-[18px] leading-[27px] text-text-light sm:text-[19px] sm:leading-[28.5px]">Please tell us about dietary requirements and allergens when you make your enquiry. We will discuss the options available for your event and confirm what is suitable.</p></Reveal>
+            <Reveal><SectionHeading eyebrow="Dietary requirements" inverse className="max-w-2xl">What do your guests need?</SectionHeading></Reveal>
+            <Reveal delay={80}><p className="mt-7 max-w-xl text-[18px] leading-[27px] text-text-light sm:text-[19px] sm:leading-[28.5px]">Include any dietary requirements and food allergies in your enquiry so we can discuss them when planning the menu.</p></Reveal>
           </div>
         </Container>
       </section>
 
-      <CallToAction title="Let&apos;s shape the right menu." description="Tell us about your event and we will help find food and service that suit the occasion." action={{ label: "Make a catering enquiry", href: "/contact" }} />
+      <CallToAction {...cateringEnquiry} />
     </main>
   );
 }

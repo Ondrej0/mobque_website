@@ -30,36 +30,36 @@ export const cateringMenus = [
   {
     id: "main",
     name: "Main menu",
-    description: "A generous, crowd-pleasing starting point for gatherings of all kinds.",
+    description: "Handheld street food for spectators and visitors eating between events.",
     order: 1,
     categories: [
       {
         id: "burgers",
         title: "Burgers",
-        description: "Made to order and served simply, with plenty of room to tailor the final selection around your event.",
+        description: "Beef and chicken options for a busy food counter.",
         image: { src: "/pexels-enginakyurt-5374420.jpg", alt: "Freshly prepared burgers ready to serve", width: 1400, height: 1000 },
         order: 1,
         items: [
-          { name: "Classic Beef Burger", description: "A straightforward, generously filled burger." },
+          { name: "Classic Beef Burger" },
           { name: "Cheeseburger", description: "A classic burger with melted cheese." },
           { name: "Bacon Cheeseburger", description: "A familiar favourite with bacon and cheese." },
-          { name: "Chicken Burger", description: "A chicken option for a varied crowd." },
+          { name: "Chicken Burger" },
         ],
       },
       {
         id: "hot-dogs",
         title: "Hot dogs",
-        description: "Easy-going favourites for informal events and busy service periods.",
+        description: "Easy to carry around the showground.",
         order: 2,
         items: [
-          { name: "Classic Hot Dog", description: "A simple event-day staple." },
+          { name: "Classic Hot Dog" },
           { name: "Hot Dog with Onions", description: "Finished with a generous helping of onions." },
         ],
       },
       {
         id: "sides",
         title: "Sides",
-        description: "The additions that make a menu feel complete.",
+        description: "To go with a burger or hot dog.",
         order: 3,
         items: [
           { name: "Chips" },
@@ -71,7 +71,7 @@ export const cateringMenus = [
   {
     id: "breakfast",
     name: "Breakfast menu",
-    description: "A relaxed way to get an early start off to a good one.",
+    description: "Breakfast ideas for an early shift or the first race of the day.",
     order: 2,
     categories: [
       {
@@ -89,7 +89,7 @@ export const cateringMenus = [
       {
         id: "breakfast-baps",
         title: "Breakfast baps",
-        description: "A little more to hold onto before the day gets moving.",
+        description: "Breakfast combinations in a soft bap.",
         order: 2,
         items: [
           { name: "Breakfast Bap" },
@@ -101,18 +101,17 @@ export const cateringMenus = [
   {
     id: "vegetarian",
     name: "Vegetarian menu",
-    description: "Meat-free choices to discuss and shape around your guest list.",
+    description: "Meat-free street food ideas for staff and visitors.",
     order: 3,
     categories: [
       {
         id: "meat-free-options",
         title: "Meat-free options",
-        description: "Satisfying choices designed to sit naturally alongside the rest of your catering.",
-        image: { src: "/pexels-zubephotography-40864108.jpg", alt: "Freshly prepared vegetarian dish ready to serve", width: 1400, height: 1000 },
+        description: "Alternatives to the beef and chicken burgers.",
         order: 1,
         items: [
-          { name: "Halloumi Burger", description: "A meat-free burger option." },
-          { name: "Vegetable Burger", description: "A vegetable-based burger option." },
+          { name: "Halloumi Burger" },
+          { name: "Vegetable Burger" },
         ],
       },
       {
@@ -129,14 +128,13 @@ export const cateringMenus = [
   {
     id: "drinks",
     name: "Drinks menu",
-    description: "A concise drinks selection to complement the food and the occasion.",
+    description: "Hot and cold drinks for a day on site.",
     order: 4,
     categories: [
       {
         id: "hot-drinks",
         title: "Hot drinks",
         description: "Comforting cups for early starts and cooler days.",
-        image: { src: "/pexels-thisismitchhere-17201458.jpg", alt: "Close-up of freshly served food at a catering event", width: 1400, height: 1000 },
         order: 1,
         items: [
           { name: "Tea" },

@@ -26,8 +26,8 @@ export function MenuExperience({ menus, initialMenuId }: MenuExperienceProps) {
     <section className="bg-cream py-12 sm:py-16 lg:py-20" aria-labelledby="menu-selector-heading">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[54px]">
         <p className="text-sm font-bold uppercase text-fire">Choose a menu</p>
-        <h2 id="menu-selector-heading" className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold uppercase leading-[0.94]">Food for your kind of gathering.</h2>
-        <p className="mt-5 max-w-2xl text-[17px] leading-[24.65px] text-text-muted">The menus below are examples while we finalise MoBQue&apos;s catering offering. Talk to us about the food that will suit your event.</p>
+        <h2 id="menu-selector-heading" className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold uppercase leading-[0.94]">Explore sample menus.</h2>
+        <p className="mt-5 max-w-2xl text-[17px] leading-[24.65px] text-text-muted">These examples are a starting point for planning. Please check which dishes are available for your event.</p>
 
         <div className="mt-10"><FilterTabs items={menus.map((menu) => ({ id: menu.id, label: menu.name, href: `/menus?menu=${menu.id}#menu-display` }))} selectedId={selectedMenu.id} label="Catering menus" controls="menu-display" onSelect={selectMenu} /></div>
 
@@ -39,11 +39,10 @@ export function MenuExperience({ menus, initialMenuId }: MenuExperienceProps) {
           </div>
 
           <div className="mt-12 grid gap-12 lg:mt-16 lg:gap-16">
-            {[...selectedMenu.categories].sort((first, second) => first.order - second.order).map((category, index) => (
+            {[...selectedMenu.categories].sort((first, second) => first.order - second.order).map((category) => (
               <article key={category.id} className="grid gap-8 border-t border-divider pt-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
                 <div>
-                  <p className="text-sm font-bold uppercase text-fire">{String(index + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-3 font-display text-[clamp(2.5rem,4vw,4rem)] font-bold uppercase leading-[0.94]">{category.title}</h3>
+                  <h3 className="font-display text-[clamp(2.5rem,4vw,4rem)] font-bold uppercase leading-[0.94]">{category.title}</h3>
                   {category.description && <p className="mt-5 max-w-lg text-[17px] leading-[24.65px] text-text-muted">{category.description}</p>}
                   {category.image && <EditorialImage src={category.image.src} alt={category.image.alt} width={category.image.width} height={category.image.height} sizes="(min-width: 1024px) 35vw, 100vw" className="mt-7 aspect-[1.25] w-full" />}
                 </div>

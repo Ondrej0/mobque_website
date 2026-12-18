@@ -1,41 +1,26 @@
-import type { ImageProps } from "next/image";
-import { ActionLink } from "@/components/ui/ActionLink";
-import { EditorialImage } from "@/components/ui/EditorialImage";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-
-export type ServiceFeatureProps = {
+export function ServiceFeature({ id, title, description, question, defaultOpen }: {
+  id: string;
   title: string;
-  description: readonly string[];
-  image: ImageProps;
-  reverse?: boolean;
-};
-
-/**
- * The repeated editorial treatment for a service. Content stays with the page,
- * so services can be changed without changing this presentation pattern.
- */
-export function ServiceFeature({ title, description, image, reverse = false }: ServiceFeatureProps) {
+  description: string;
+  question: string;
+  defaultOpen?: boolean;
+}) {
   return (
-    <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-[68px]">
-      <Reveal className={reverse ? "lg:order-2" : ""}>
-        <EditorialImage {...image} className="aspect-[1.22] w-full" />
-      </Reveal>
-      <div className={reverse ? "lg:order-1" : ""}>
-        <Reveal>
-          <SectionHeading as="h2" eyebrow="Catering services" className="max-w-xl">
-            {title}
-          </SectionHeading>
-        </Reveal>
-        <Reveal delay={80}>
-          <div className="mt-7 max-w-xl space-y-5 text-[18px] leading-[27px] text-text-muted sm:text-[19px] sm:leading-[28.5px]">
-            {description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          </div>
-        </Reveal>
-        <Reveal delay={160}>
-          <ActionLink href="/contact" variant="text" className="mt-8">Discuss your event</ActionLink>
-        </Reveal>
+    <details open={defaultOpen} className="group border-b border-divider">
+      <summary className="cursor-pointer list-none py-5 hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire group-open:text-fire [&::-webkit-details-marker]:hidden">
+        <h2 className="flex items-center justify-between gap-5 font-display text-3xl font-bold leading-none sm:text-4xl">
+          {title}
+          <span aria-hidden="true" className="font-sans text-3xl font-normal text-fire">
+            <span className="group-open:hidden">+</span>
+            <span className="hidden group-open:inline">−</span>
+          </span>
+        </h2>
+      </summary>
+      {/* A fragment inside the disclosure lets the browser open it on arrival. */}
+      <div id={id} className="max-w-xl scroll-mt-32 pb-7 text-[17px] leading-[1.5] text-text-muted">
+        <p>{description}</p>
+        <p className="mt-4 font-medium text-charcoal">{question}</p>
       </div>
-    </article>
+    </details>
   );
 }

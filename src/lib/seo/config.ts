@@ -11,7 +11,7 @@ function siteOrigin(value: string | undefined): string | undefined {
 }
 
 export const siteConfig = {
-  name: "MoBQue",
+  name: "Mo-B-Que",
   locale: "en_GB",
   language: "en-GB",
   url: siteOrigin(process.env.SITE_URL),
