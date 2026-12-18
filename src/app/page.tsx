@@ -78,11 +78,11 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="gallery" className="bg-charcoal text-cream">
-        <Container className="border-t border-text-light/30 py-16 sm:py-20 lg:py-24">
+      <section id="gallery" className="bg-cream text-charcoal">
+        <Container className="py-16 sm:py-20 lg:py-24">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <Reveal><SectionHeading eyebrow="Gallery" headingClassName="text-cream">A taste of what we do.</SectionHeading></Reveal>
-            <Reveal delay={80}><ActionLink href="/gallery" variant="text" className="shrink-0 text-cream">Explore the full gallery</ActionLink></Reveal>
+            <Reveal><SectionHeading eyebrow="Gallery">A taste of what we do.</SectionHeading></Reveal>
+            <Reveal delay={80}><ActionLink href="/gallery" variant="text" className="shrink-0">Explore the full gallery</ActionLink></Reveal>
           </div>
           <Reveal delay={160} className="mt-8 sm:mt-10"><ImageCarousel items={gallery} label="A taste of what we do" /></Reveal>
         </Container>

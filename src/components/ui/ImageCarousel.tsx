@@ -119,7 +119,7 @@ function CoverflowCarousel({ items, label, className = "" }: ImageCarouselProps)
           {slides.map(({ item, index, copy }) => (
             <SwiperSlide key={`${copy}-${item.id}`} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${count}`} aria-hidden={copy > 0 ? true : undefined}>
               <figure className="image-carousel__card">
-                <Image src={item.src} alt={copy > 0 ? "" : item.alt} width={item.width} height={item.height} sizes="(min-width: 768px) 520px, 72vw" draggable={false} className="image-carousel__image" />
+                <Image src={item.src} alt={copy > 0 ? "" : item.alt} width={item.width} height={item.height} sizes="(min-width: 640px) min(624px, calc(86.4vw - 55px)), calc(86.4vw - 35px)" draggable={false} className="image-carousel__image" />
                 {item.caption && <figcaption className="image-carousel__caption">{item.caption}</figcaption>}
               </figure>
             </SwiperSlide>

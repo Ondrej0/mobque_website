@@ -16,8 +16,8 @@
   --motion-duration: 520ms;
   --motion-distance: 16px;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --carousel-max-width: 520px;
-  --carousel-slide-width: min(72%, var(--carousel-max-width));
+  --carousel-max-width: 624px;
+  --carousel-slide-width: min(86.4%, var(--carousel-max-width));
   --carousel-duration: 650ms;
   --carousel-radius: 10px;
   --carousel-shadow: 0 16px 36px rgb(0 0 0 / 25%);
@@ -60,7 +60,7 @@ body {
 .image-carousel__card::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 30%); pointer-events: none; transition: opacity var(--carousel-duration) var(--motion-ease); }
 .swiper-slide-active .image-carousel__card::after { opacity: 0; }
 .image-carousel__caption { position: absolute; z-index: 1; inset: auto 0 0; padding: 36px 20px 18px; background: linear-gradient(transparent, rgb(0 0 0 / 78%)); color: var(--brand-cream); font-family: var(--font-barlow-condensed), sans-serif; font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 700; line-height: 1.1; }
-.image-carousel__arrow { position: absolute; z-index: 2; top: 50%; display: grid; place-items: center; width: 44px; height: 52px; transform: translateY(-50%); color: currentColor; cursor: pointer; transition: color 200ms; }
+.image-carousel__arrow { position: absolute; z-index: 2; top: 50%; display: grid; place-items: center; width: 44px; height: 52px; transform: translateY(-50%); color: var(--brand-cream); cursor: pointer; transition: color 200ms; }
 .image-carousel__arrow svg { width: 16px; height: 30px; filter: drop-shadow(0 1px 3px rgb(0 0 0 / 50%)); }
 .image-carousel__arrow--previous { left: 0; }
 .image-carousel__arrow--next { right: 0; }
