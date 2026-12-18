@@ -10,6 +10,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # MoBQue development guidelines
 
+## Business content
+
+- Refer to [docs/BUSINESS_DETAILS.md](docs/BUSINESS_DETAILS.md) for business information supplied for the website. Use it as the factual source when drafting content without assuming page structures or additional claims.
+
 ## Design consistency
 
 - Consult [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) before changing UI components, layouts, or visual styles; it is the approved visual-identity source of truth.
