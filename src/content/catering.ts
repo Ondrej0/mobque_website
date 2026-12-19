@@ -1,3 +1,5 @@
+import { photographs } from "@/content/photographs";
+
 export const cateringEnquiry = {
   title: "Planning an event?",
   description: "Tell us where and when it’s happening, how many people you expect and whether you need food for visitors, staff or both.",
@@ -11,7 +13,7 @@ export const services = [
     feature: {
       order: 4,
       summary: "We serve large crowds quickly, from the first orders of the day to the rush at half-time.",
-      src: "/pexels-sheelu-cyriac-1146481451-25068361.jpg",
+      image: photographs.breakfast,
       alt: "Cooked breakfast with toast, sausages, bacon, beans and a fried egg",
     },
     description: "At half-time, a whole stand can break for food at once. Our teams are used to serving street food quickly and keeping the quality consistent through the rush. We cater for one-off events and regular fixtures.",
@@ -23,7 +25,7 @@ export const services = [
     feature: {
       order: 1,
       summary: "We’ve served race day crowds as principal caterers at Castle Combe Circuit for over 40 years.",
-      src: "/pexels-enginakyurt-5374420.jpg",
+      image: photographs.burgers,
       alt: "A stacked burger cut in half on a wooden board",
     },
     description: "We’ve been the principal caterers at Castle Combe Circuit for over 40 years. On race days, we work around the timetable so spectators can get something to eat between races.",
@@ -36,7 +38,7 @@ export const services = [
       order: 2,
       title: "Festival catering",
       summary: "We’ve traded at Glastonbury Festival and catered for security teams at Glastonbury, Reading and WOMAD.",
-      src: "/pexels-isabella-rubie-297239025-14064592.jpg",
+      image: photographs.sandwich,
       alt: "A hand holding a toasted sandwich with a melted cheese filling",
     },
     description: "We started out trading at Glastonbury Festival. Today our festival experience covers both selling street food to the public and feeding security teams working on site.",
@@ -48,7 +50,7 @@ export const services = [
     feature: {
       order: 3,
       summary: "Bring street food closer to the crowd with a mobile counter at your show, exhibition or outdoor event.",
-      src: "/pexels-magda-ehlers-pexels-34256178.jpg",
+      image: photographs.van,
       alt: "Blue and white catering van parked outdoors",
     },
     description: "Our trailers bring food service to outdoor sites and venues where the permanent facilities are a long walk from the crowd. A mobile counter can also give visitors another place to buy food on busy days.",
@@ -60,7 +62,7 @@ export const services = [
     feature: {
       order: 6,
       summary: "We cater for company events and teams working on site, fitting meals around shifts and staff breaks.",
-      src: "/pexels-zubephotography-40864108.jpg",
+      image: photographs.platter,
       alt: "Eggs, sausages, hash browns and toast on a breakfast platter",
     },
     description: "We cater for company events and teams working on site. When staff take breaks in shifts, the number of people eating at any one time matters as much as the total headcount. Our experience includes catering for festival security personnel at Glastonbury, Reading and WOMAD.",
@@ -73,7 +75,7 @@ export const services = [
       order: 5,
       title: "Shows and exhibitions",
       summary: "We plan food service around the showground layout and the busiest breaks in your programme.",
-      src: "/pexels-thisismitchhere-17201458.jpg",
+      image: photographs.counter,
       alt: "A server at the hatch of a red and white coffee trailer",
     },
     description: "At a show, visitors might stop for food as they browse or arrive together when a demonstration finishes. We adapt the catering setup to the layout of the venue and the busiest points in the programme.",

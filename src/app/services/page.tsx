@@ -1,8 +1,9 @@
+import { imageSizes } from "@/components/ui/imageSizes";
+import { photographs } from "@/content/photographs";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { ServiceFeature } from "@/components/sections/ServiceFeature";
-import { ActionLink } from "@/components/ui/ActionLink";
 import { Container } from "@/components/ui/Container";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Reveal } from "@/components/ui/Reveal";
@@ -19,7 +20,7 @@ const pageContent = {
 
 export const metadata: Metadata = createPageMetadata({
   ...pageContent,
-  imagePath: "/pexels-enginakyurt-5374420.jpg",
+  imagePath: photographs.burgers.src,
 });
 
 export default function ServicesPage() {
@@ -52,8 +53,8 @@ export default function ServicesPage() {
           <div className="lg:sticky lg:top-10">
             <EditorialImage
               src="/halloween.jpeg"
-              alt="A stacked burger cut in half on a wooden board"
-              width={1400} height={1000} sizes="(min-width: 1024px) 45vw, 100vw"
+              alt="Catering counter decorated with pumpkins for Halloween"
+              width={1600} height={1200} sizes={imageSizes.half}
               className="aspect-[1.6] w-full lg:aspect-[1.12]"
             />
           </div>

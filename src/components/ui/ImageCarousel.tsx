@@ -29,7 +29,8 @@ export function ImageCarousel(props: ImageCarouselProps) {
 }
 
 function CoverflowCarousel({ items, label, className = "" }: ImageCarouselProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [radius, setRadius] = useState(2);
   const [ready, setReady] = useState(false);
   const swiperRef = useRef<SwiperInstance | null>(null);
   const carouselId = useId();
@@ -53,6 +54,7 @@ function CoverflowCarousel({ items, label, className = "" }: ImageCarouselProps)
   }, []);
 
   if (count === 0) return null;
+  const activeIndex = slideIndex % count;
 
   // Fill both sides of small looping collections, exposing each photo only once
   // to screen readers. Larger galleries render their original slides directly.
@@ -60,6 +62,19 @@ function CoverflowCarousel({ items, label, className = "" }: ImageCarouselProps)
   const slides = Array.from({ length: repeatCount }, (_, copy) =>
     items.map((item, index) => ({ item, index, copy })),
   ).flat();
+
+  // Swiper needs the full track for looping. Only mount photographs within
+  // reach of the visible coverflow, including neighbours across the seam.
+  function shouldRender(position: number) {
+    if (!ready) return position < count; // Scrollable originals without JS.
+    const distance = Math.abs(position - slideIndex);
+    return Math.min(distance, slides.length - distance) <= radius;
+  }
+
+  function updateRadius(swiper: SwiperInstance) {
+    // Wide stages expose a third sliver at both ends of the coverflow.
+    setRadius(swiper.width >= 1024 ? 3 : 2);
+  }
 
   function move(direction: "previous" | "next") {
     const swiper = swiperRef.current;
@@ -112,18 +127,26 @@ function CoverflowCarousel({ items, label, className = "" }: ImageCarouselProps)
           onSwiper={(swiper) => {
             swiperRef.current = swiper;
             updateSpeed(swiper);
+            updateRadius(swiper);
             setReady(true);
           }}
-          onRealIndexChange={(swiper) => setActiveIndex(swiper.realIndex % count)}
+          onResize={updateRadius}
+          onRealIndexChange={(swiper) => setSlideIndex(swiper.realIndex)}
         >
-          {slides.map(({ item, index, copy }) => (
-            <SwiperSlide key={`${copy}-${item.id}`} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${count}`} aria-hidden={copy > 0 ? true : undefined}>
-              <figure className="image-carousel__card">
-                <Image src={item.src} alt={copy > 0 ? "" : item.alt} width={item.width} height={item.height} sizes="(min-width: 640px) min(624px, calc(86.4vw - 55px)), calc(86.4vw - 35px)" draggable={false} className="image-carousel__image" />
-                {item.caption && <figcaption className="image-carousel__caption">{item.caption}</figcaption>}
-              </figure>
-            </SwiperSlide>
-          ))}
+          {slides.map(({ item, index, copy }, position) => {
+            const mounted = shouldRender(position);
+            const hidden = ready ? position !== slideIndex : copy > 0;
+            return (
+              <SwiperSlide key={`${copy}-${item.id}`} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${count}`} aria-hidden={hidden || undefined}>
+                {mounted && (
+                  <figure className="image-carousel__card">
+                    <Image src={item.src} alt={item.alt} width={item.width} height={item.height} sizes="(min-width: 640px) min(624px, calc(86.4vw - 55px)), calc(86.4vw - 35px)" draggable={false} className="image-carousel__image" />
+                    {item.caption && <figcaption className="image-carousel__caption">{item.caption}</figcaption>}
+                  </figure>
+                )}
+              </SwiperSlide>
+            );
+          })}
         </Swiper>
         {count > 1 && <>
           <button type="button" className="image-carousel__arrow image-carousel__arrow--previous" aria-label="Previous image" aria-controls={carouselId} onClick={() => move("previous")}><Chevron direction="previous" /></button>

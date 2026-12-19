@@ -1,3 +1,5 @@
+import { imageSizes } from "@/components/ui/imageSizes";
+import { photographs } from "@/content/photographs";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CallToAction } from "@/components/sections/CallToAction";
@@ -19,7 +21,7 @@ const pageContent = {
 
 export const metadata: Metadata = createPageMetadata({
   ...pageContent,
-  imagePath: "/pexels-magda-ehlers-pexels-34256178.jpg",
+  imagePath: photographs.van.src,
 });
 
 const venues = [
@@ -56,7 +58,7 @@ export default function AboutPage() {
             </Reveal>
           </div>
           <Reveal delay={80}>
-            <EditorialImage src="/mark_alex_harry.jpeg" alt="Blue and white catering van parked outdoors" width={1400} height={1000} loading="eager" sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[1.25] w-full" />
+            <EditorialImage src="/mark_alex_harry.jpeg" alt="Three members of the catering team in front of the counter" width={1200} height={1151} loading="eager" sizes={imageSizes.wide} className="aspect-[1.25] w-full" />
           </Reveal>
         </Container>
       </section>
@@ -84,7 +86,7 @@ export default function AboutPage() {
       </section>
 
       <div className="bg-charcoal text-cream">
-        <MediaText image={{ src: "/glastonbury_festival.jpg", alt: "A hand holding a toasted sandwich with a melted cheese filling", width: 1400, height: 1000, sizes: "(min-width: 768px) 45vw, 100vw" }}>
+        <MediaText image={{ src: "/glastonbury_festival.webp", alt: "A crowd watching a festival stage at night", width: 1440, height: 960, sizes: imageSizes.mediaText }}>
           <Reveal>
             <SectionHeading eyebrow="It started with a stall at Glastonbury." inverse>Festival catering</SectionHeading>
           </Reveal>

@@ -1,3 +1,4 @@
+import { photographs } from "@/content/photographs";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GalleryExperience } from "@/components/sections/GalleryExperience";
@@ -19,7 +20,7 @@ export const metadata: Metadata = createPageMetadata({
   path: "/gallery",
   title: pageContent.title,
   description: pageContent.description,
-  imagePath: "/pexels-enginakyurt-5374420.jpg",
+  imagePath: photographs.burgers.src,
 });
 
 export default async function GalleryPage({ searchParams }: { searchParams: Promise<{ album?: string | string[] }> }) {

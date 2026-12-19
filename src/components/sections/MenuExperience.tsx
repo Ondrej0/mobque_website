@@ -1,5 +1,6 @@
 "use client";
 
+import { imageSizes } from "@/components/ui/imageSizes";
 import { useState } from "react";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { FilterTabs } from "@/components/ui/FilterTabs";
@@ -44,7 +45,7 @@ export function MenuExperience({ menus, initialMenuId }: MenuExperienceProps) {
                 <div>
                   <h3 className="font-display text-[clamp(2.5rem,4vw,4rem)] font-bold uppercase leading-[0.94]">{category.title}</h3>
                   {category.description && <p className="mt-5 max-w-lg text-[17px] leading-[24.65px] text-text-muted">{category.description}</p>}
-                  {category.image && <EditorialImage src={category.image.src} alt={category.image.alt} width={category.image.width} height={category.image.height} sizes="(min-width: 1024px) 35vw, 100vw" className="mt-7 aspect-[1.25] w-full" />}
+                  {category.image && <EditorialImage src={category.image.src} alt={category.image.alt} width={category.image.width} height={category.image.height} sizes={imageSizes.menuCategory} className="mt-7 aspect-[1.25] w-full" />}
                 </div>
                 <ul className="divide-y divide-divider border-y border-divider self-start">
                   {category.items.map((item) => <li key={item.name} className="py-5 first:pt-5 last:pb-5">

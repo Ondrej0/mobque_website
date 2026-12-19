@@ -1,3 +1,5 @@
+import { photographs } from "@/content/photographs";
+
 export type MenuItem = {
   name: string;
   description?: string;
@@ -37,7 +39,7 @@ export const cateringMenus = [
         id: "burgers",
         title: "Burgers",
         description: "Beef and chicken options for a busy food counter.",
-        image: { src: "/pexels-enginakyurt-5374420.jpg", alt: "Freshly prepared burgers ready to serve", width: 1400, height: 1000 },
+        image: { ...photographs.burgers, alt: "Freshly prepared burgers ready to serve" },
         order: 1,
         items: [
           { name: "Classic Beef Burger" },
@@ -78,7 +80,7 @@ export const cateringMenus = [
         id: "breakfast-rolls",
         title: "Breakfast rolls",
         description: "Warm, straightforward breakfast options for mornings on site.",
-        image: { src: "/pexels-sheelu-cyriac-1146481451-25068361.jpg", alt: "A hearty breakfast plate prepared for guests", width: 1400, height: 1000 },
+        image: { ...photographs.breakfast, alt: "A hearty breakfast plate prepared for guests" },
         order: 1,
         items: [
           { name: "Bacon Roll" },

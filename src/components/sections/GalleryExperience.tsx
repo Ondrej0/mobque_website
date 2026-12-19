@@ -1,5 +1,6 @@
 "use client";
 
+import { imageSizes } from "@/components/ui/imageSizes";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FilterTabs } from "@/components/ui/FilterTabs";
@@ -37,8 +38,9 @@ export function GalleryExperience({ albums, initialAlbumId }: GalleryExperienceP
     setLightboxIndex((index) => index === null ? null : (index + 1) % selectedAlbum.photographs.length);
   }, [selectedAlbum.photographs.length]);
 
+  const lightboxOpen = !!selectedPhoto;
   useEffect(() => {
-    if (!selectedPhoto) return;
+    if (!lightboxOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
@@ -55,7 +57,7 @@ export function GalleryExperience({ albums, initialAlbumId }: GalleryExperienceP
       document.removeEventListener("keydown", handleKeyDown);
       openerRef.current?.focus();
     };
-  }, [closeLightbox, selectedPhoto, showNext, showPrevious]);
+  }, [closeLightbox, lightboxOpen, showNext, showPrevious]);
 
   function selectAlbum(albumId: string) {
     setSelectedAlbumId(albumId);
@@ -118,7 +120,7 @@ export function GalleryExperience({ albums, initialAlbumId }: GalleryExperienceP
         >
           <div className="relative flex h-full w-full max-w-6xl flex-col items-center justify-center" onClick={(event) => event.stopPropagation()}>
             <button ref={closeButtonRef} type="button" onClick={closeLightbox} className="absolute right-0 top-0 z-10 px-3 py-2 text-sm font-bold uppercase text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire">Close <span aria-hidden="true">×</span></button>
-            <Image src={selectedPhoto.src} alt={selectedPhoto.alt} width={selectedPhoto.width} height={selectedPhoto.height} sizes="(min-width: 1024px) 80vw, 100vw" className="max-h-[calc(100dvh-8rem)] w-auto max-w-full object-contain" priority />
+            <Image src={selectedPhoto.src} alt={selectedPhoto.alt} width={selectedPhoto.width} height={selectedPhoto.height} sizes={imageSizes.lightbox} className="max-h-[calc(100dvh-8rem)] w-auto max-w-full object-contain" loading="eager" />
             <div className="mt-4 flex w-full items-center justify-between gap-4 text-sm">
               <button type="button" onClick={showPrevious} className="font-bold uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire">← Previous</button>
               <p id="gallery-lightbox-caption" className="text-center text-text-light">{selectedPhoto.caption ?? selectedPhoto.alt}</p>
@@ -135,7 +137,7 @@ function GalleryImage({ photo, index, onOpen }: { photo: GalleryPhotograph; inde
   return (
     <figure className="border-t-2 border-fire pt-3">
       <button type="button" onClick={(event) => onOpen(index, event.currentTarget)} className="group block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire" aria-label={`Open image: ${photo.alt}`}>
-        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" priority={index === 0} className="aspect-[1.15] w-full rounded-[var(--image-radius)] object-cover [box-shadow:var(--image-shadow)] transition-transform duration-500 motion-reduce:transition-none group-hover:scale-[1.01]" />
+        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={imageSizes.gallery} className="aspect-[1.15] w-full rounded-[var(--image-radius)] object-cover [box-shadow:var(--image-shadow)] transition-transform duration-500 motion-reduce:transition-none group-hover:scale-[1.01]" />
       </button>
       {photo.caption && <figcaption className="mt-3 text-sm leading-5 text-text-muted">{photo.caption}</figcaption>}
     </figure>
