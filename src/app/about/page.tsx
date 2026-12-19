@@ -56,7 +56,7 @@ export default function AboutPage() {
             </Reveal>
           </div>
           <Reveal delay={80}>
-            <EditorialImage src="/pexels-magda-ehlers-pexels-34256178.jpg" alt="Blue and white catering van parked outdoors" width={1400} height={1000} loading="eager" sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[1.25] w-full" />
+            <EditorialImage src="/mark_alex_harry.jpeg" alt="Blue and white catering van parked outdoors" width={1400} height={1000} loading="eager" sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[1.25] w-full" />
           </Reveal>
         </Container>
       </section>
@@ -84,7 +84,7 @@ export default function AboutPage() {
       </section>
 
       <div className="bg-charcoal text-cream">
-        <MediaText image={{ src: "/pexels-isabella-rubie-297239025-14064592.jpg", alt: "A hand holding a toasted sandwich with a melted cheese filling", width: 1400, height: 1000, sizes: "(min-width: 768px) 45vw, 100vw" }}>
+        <MediaText image={{ src: "/glastonbury_festival.jpg", alt: "A hand holding a toasted sandwich with a melted cheese filling", width: 1400, height: 1000, sizes: "(min-width: 768px) 45vw, 100vw" }}>
           <Reveal>
             <SectionHeading eyebrow="Our festival story" inverse>It started with a stall at Glastonbury.</SectionHeading>
           </Reveal>

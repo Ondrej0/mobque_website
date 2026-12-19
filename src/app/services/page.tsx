@@ -51,7 +51,7 @@ export default function ServicesPage() {
           </div>
           <div className="lg:sticky lg:top-10">
             <EditorialImage
-              src="/pexels-enginakyurt-5374420.jpg"
+              src="/halloween.jpeg"
               alt="A stacked burger cut in half on a wooden board"
               width={1400} height={1000} sizes="(min-width: 1024px) 45vw, 100vw"
               className="aspect-[1.6] w-full lg:aspect-[1.12]"

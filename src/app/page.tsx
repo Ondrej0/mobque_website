@@ -65,7 +65,7 @@ export default function Home() {
       <section id="about" className="bg-charcoal py-16 text-cream sm:py-20 lg:py-24">
         <Container className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <Reveal>
-            <EditorialImage src="/pexels-thisismitchhere-17201458.jpg" alt="A server at the hatch of a red and white coffee trailer" width={1400} height={1000} sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[1.2] w-full" />
+            <EditorialImage src="/fully_breakfast.png" alt="A server at the hatch of a red and white coffee trailer" width={1400} height={1000} sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[1.2] w-full" />
           </Reveal>
           <div>
             <Reveal><SectionHeading eyebrow="About Mo-B-Que" inverse>In the family since the early 1980s.</SectionHeading></Reveal>
