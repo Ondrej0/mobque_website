@@ -60,20 +60,6 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="bg-charcoal py-16 text-cream sm:py-20 lg:py-24">
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-[68px]">
-          <Reveal>
-            <SectionHeading eyebrow="Back every season." inverse>Match day catering at Bath City</SectionHeading>
-          </Reveal>
-          <Reveal delay={80}>
-            <p className="max-w-xl text-lg text-text-light sm:text-[19px]">
-              We’ve been the principal caterers at Bath City Football Club for over 25 years. Returning to the same ground season after season means we know where supporters head for food and how quickly the half-time queue builds.
-            </p>
-            <ActionLink href="/about#venues" variant="textInverse" className="mt-7">Our work at sporting venues</ActionLink>
-          </Reveal>
-        </Container>
-      </section>
-
       <CallToAction {...cateringEnquiry} />
     </main>
   );
