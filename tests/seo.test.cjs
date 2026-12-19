@@ -3,7 +3,9 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const ts = require("typescript");
-process.env.SITE_URL = "https://mobque.example";
+delete process.env.SITE_URL;
+process.env.VERCEL_ENV = "production";
+process.env.VERCEL_PROJECT_PRODUCTION_URL = "mobque.example";
 
 // Load the project's TypeScript helpers without adding a test-runner dependency.
 require.extensions[".ts"] = (module, filename) => {
@@ -15,7 +17,6 @@ require.extensions[".ts"] = (module, filename) => {
 };
 
 const { normalizePath, absoluteUrl, isIndexable } = require("../src/lib/seo/urls.ts");
-const { siteConfig } = require("../src/lib/seo/config.ts");
 const { createPageMetadata } = require("../src/lib/seo/metadata.ts");
 const { schemaGraph, webPageNode, websiteNode } = require("../src/lib/seo/structured-data.ts");
 
@@ -28,15 +29,14 @@ test("canonical paths normalise without accepting external or query URLs", () =>
 });
 
 test("unapproved content remains non-indexable without canonical or schema", () => {
-  assert.equal(isIndexable("/"), false);
-  const metadata = createPageMetadata({ path: "/", title: "MoBQue", description: "Draft content" });
+  assert.equal(isIndexable("/draft"), false);
+  const metadata = createPageMetadata({ path: "/draft", title: "MoBQue", description: "Draft content" });
   assert.deepEqual(metadata.robots, { index: false, follow: false });
   assert.equal(metadata.alternates, undefined);
-  assert.equal(webPageNode({ path: "/", name: "MoBQue", description: "Draft content" }), undefined);
+  assert.equal(webPageNode({ path: "/draft", name: "MoBQue", description: "Draft content" }), undefined);
 });
 
 test("approved pages share one canonical URL across metadata and schema", () => {
-  siteConfig.indexablePaths.push("/");
   const page = { path: "/", title: "MoBQue", description: "Approved visible content" };
   const metadata = createPageMetadata(page);
   const node = webPageNode({ path: page.path, name: page.title, description: page.description });

@@ -1,4 +1,4 @@
-/** Confirm the production origin before enabling indexing. No fallback domain. */
+/** Only accept a bare HTTPS origin for canonical URLs. */
 function siteOrigin(value: string | undefined): string | undefined {
   if (!value) return undefined;
   try {
@@ -10,11 +10,18 @@ function siteOrigin(value: string | undefined): string | undefined {
   }
 }
 
+function productionOrigin() {
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") return undefined;
+  if (process.env.SITE_URL) return siteOrigin(process.env.SITE_URL);
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return process.env.VERCEL_ENV === "production" && host ? siteOrigin(`https://${host}`) : undefined;
+}
+
 export const siteConfig = {
   name: "Mo-B-Que",
   locale: "en_GB",
   language: "en-GB",
-  url: siteOrigin(process.env.SITE_URL),
+  url: productionOrigin(),
   /** Add approved, content-complete routes when they are ready to index. */
-  indexablePaths: [] as readonly string[],
+  indexablePaths: ["/", "/about", "/services", "/menus", "/gallery", "/contact"] as readonly string[],
 } as const;

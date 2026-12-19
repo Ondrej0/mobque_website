@@ -63,7 +63,7 @@ tsconfig.json        TypeScript configuration
 
 ## Environment variables
 
-`SITE_URL` is optional during development. Before enabling indexing, set it to the confirmed HTTPS production origin (for example, `https://example.com`, with no path), then approve page content and add its paths to `siteConfig.indexablePaths` in `src/lib/seo/config.ts`. No other environment variables are required.
+Vercel production builds use `VERCEL_PROJECT_PRODUCTION_URL` automatically, including the project's stable `vercel.app` address. Set `SITE_URL` to override it or configure another host (for example, `https://example.com`, with no path). Vercel previews stay blocked. Add approved pages to `siteConfig.indexablePaths` in `src/lib/seo/config.ts`.
 
 Without a confirmed origin and approved paths, pages stay `noindex`, the sitemap is empty, and robots disallows crawling. Do not add business address, service area, contact details, ratings, or service schema until verified.
 

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { schemaGraph, webPageNode } from "@/lib/seo/structured-data";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Container } from "@/components/ui/Container";
 import { Field } from "@/components/ui/Field";
@@ -21,6 +23,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function ContactPage() {
   return (
     <main id="top">
+      <JsonLd data={schemaGraph(webPageNode({ path: "/contact", name: pageContent.title, description: pageContent.description }))} />
       <section className="bg-charcoal py-16 text-cream sm:py-20 lg:py-24">
         <Container>
           <Reveal>
