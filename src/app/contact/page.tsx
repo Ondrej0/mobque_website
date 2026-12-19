@@ -24,8 +24,8 @@ export default function ContactPage() {
       <section className="bg-charcoal py-16 text-cream sm:py-20 lg:py-24">
         <Container>
           <Reveal>
-            <SectionHeading as="h1" eyebrow="Contact Mo-B-Que" inverse className="max-w-3xl">
-              Tell us about your event.
+            <SectionHeading as="h1" eyebrow="Tell us about your event." inverse className="max-w-3xl">
+              Contact Mo-B-Que
             </SectionHeading>
           </Reveal>
           <Reveal delay={80}>

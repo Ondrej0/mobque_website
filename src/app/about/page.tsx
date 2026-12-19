@@ -44,8 +44,8 @@ export default function AboutPage() {
         <Container className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
             <Reveal>
-              <SectionHeading as="h1" eyebrow="About Mo-B-Que" inverse>
-                Two generations behind the counter.
+              <SectionHeading as="h1" eyebrow="Two generations behind the counter." inverse>
+                About Mo-B-Que
               </SectionHeading>
             </Reveal>
             <Reveal delay={80}>
@@ -64,7 +64,7 @@ export default function AboutPage() {
       <section id="venues" className="bg-cream py-16 sm:py-20 lg:py-24">
         <Container>
           <Reveal>
-            <SectionHeading eyebrow="Sporting venues">Race days and match days.</SectionHeading>
+            <SectionHeading eyebrow="Race days and match days.">Catering at sporting venues</SectionHeading>
             <p className="mt-7 max-w-2xl text-lg text-text-muted sm:text-[19px]">
               We’re the principal caterers at two sporting venues in the South West. Between them, they’ve given us decades of practice serving a big crowd in a short break.
             </p>
@@ -86,7 +86,7 @@ export default function AboutPage() {
       <div className="bg-charcoal text-cream">
         <MediaText image={{ src: "/glastonbury_festival.jpg", alt: "A hand holding a toasted sandwich with a melted cheese filling", width: 1400, height: 1000, sizes: "(min-width: 768px) 45vw, 100vw" }}>
           <Reveal>
-            <SectionHeading eyebrow="Our festival story" inverse>It started with a stall at Glastonbury.</SectionHeading>
+            <SectionHeading eyebrow="It started with a stall at Glastonbury." inverse>Festival catering</SectionHeading>
           </Reveal>
           <Reveal delay={80}>
             <div className="mt-7 max-w-xl space-y-5 text-lg text-text-light sm:text-[19px]">

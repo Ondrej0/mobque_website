@@ -32,7 +32,7 @@ export default async function GalleryPage({ searchParams }: { searchParams: Prom
       <JsonLd data={schemaGraph(webPageNode({ path: "/gallery", name: pageContent.title, description: pageContent.description }))} />
       <section className="bg-charcoal py-12 text-cream sm:py-16 lg:py-20">
         <Container>
-          <Reveal><SectionHeading as="h1" eyebrow="Our gallery" inverse className="max-w-3xl">Food on the move.</SectionHeading></Reveal>
+          <Reveal><SectionHeading as="h1" eyebrow="Food on the move." inverse className="max-w-3xl">Event catering gallery</SectionHeading></Reveal>
           <Reveal delay={80}><p className="mt-7 max-w-2xl text-[18px] leading-[27px] text-text-light sm:text-[19px] sm:leading-[28.5px]">Browse examples of street food and mobile catering. These photos are for illustration.</p></Reveal>
         </Container>
       </section>

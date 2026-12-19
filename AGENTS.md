@@ -48,6 +48,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## SEO and performance
 
 - Prioritise technical SEO, performance, and Core Web Vitals.
+- Write headings that make sense when read on their own. Name the page topic in the H1, the section in each H2 and specific items in H3s. Prefer natural, specific wording over generic labels or repeated keywords.
+- Use optional eyebrows for personality, context or a short story. Keep useful detail in the heading when it helps readers. Review the heading outline without eyebrows and check line breaks at narrow widths.
+- Preserve the approved homepage hero and its H1 “Great food. Reliable service.” unless explicitly asked to change them.
 - Prefer static generation or server rendering when appropriate; follow Next.js metadata guidance and use Next.js image and font optimisation where suitable.
 - Minimise unnecessary client-side JavaScript.
 

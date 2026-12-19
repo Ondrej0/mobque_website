@@ -63,7 +63,7 @@ export default function ServicesPage() {
       <section className="bg-charcoal py-16 text-cream sm:py-20 lg:py-24">
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-[68px]">
           <Reveal>
-            <SectionHeading eyebrow="Regular fixtures" inverse>Back every season.</SectionHeading>
+            <SectionHeading eyebrow="Back every season." inverse>Match day catering at Bath City</SectionHeading>
           </Reveal>
           <Reveal delay={80}>
             <p className="max-w-xl text-lg text-text-light sm:text-[19px]">

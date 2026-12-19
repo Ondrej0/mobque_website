@@ -41,7 +41,7 @@ export default function Home() {
       <section id="services" className="bg-cream py-16 sm:py-20 lg:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <Reveal><SectionHeading eyebrow="Catering services" className="max-w-3xl">Street food for race days, festivals and shows.</SectionHeading></Reveal>
+            <Reveal><SectionHeading eyebrow="Street food for race days, festivals and shows." className="max-w-3xl">Catering services</SectionHeading></Reveal>
             <Reveal delay={80}><ActionLink href="/services" variant="text" className="whitespace-nowrap">Explore all services</ActionLink></Reveal>
           </div>
           <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-x-6 lg:mt-16 lg:gap-y-12">
@@ -68,7 +68,7 @@ export default function Home() {
             <EditorialImage src="/fully_breakfast.png" alt="A server at the hatch of a red and white coffee trailer" width={1400} height={1000} sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[1.2] w-full" />
           </Reveal>
           <div>
-            <Reveal><SectionHeading eyebrow="About Mo-B-Que" inverse>In the family since the early 1980s.</SectionHeading></Reveal>
+            <Reveal><SectionHeading eyebrow="In the family since the early 1980s." inverse>About Mo-B-Que</SectionHeading></Reveal>
             <Reveal delay={80}>
               <div className="mt-7 max-w-xl space-y-5 text-lg text-text-light sm:text-[19px]">
                 <p>Mark founded Mo-B-Que and still works alongside his sons, Alex and Harry. Together with our catering team, we feed crowds across the South West of England.</p>
@@ -83,7 +83,7 @@ export default function Home() {
       <section id="gallery" className="bg-cream text-charcoal">
         <Container className="py-16 sm:py-20 lg:py-24">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <Reveal><SectionHeading eyebrow="Gallery">Food on the move.</SectionHeading></Reveal>
+            <Reveal><SectionHeading eyebrow="Food on the move.">Catering gallery</SectionHeading></Reveal>
             <Reveal delay={80}><ActionLink href="/gallery" variant="text">Explore the full gallery</ActionLink></Reveal>
           </div>
           <Reveal delay={160} className="mt-8 sm:mt-10"><ImageCarousel items={allGalleryPhotographs} label="Food and mobile catering" /></Reveal>
