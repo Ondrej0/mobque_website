@@ -18,7 +18,8 @@ require.extensions[".ts"] = (module, filename) => {
 
 const { normalizePath, absoluteUrl, isIndexable } = require("../src/lib/seo/urls.ts");
 const { createPageMetadata } = require("../src/lib/seo/metadata.ts");
-const { schemaGraph, webPageNode, websiteNode } = require("../src/lib/seo/structured-data.ts");
+const { organizationNode, schemaGraph, serviceNodes, webPageNode, websiteNode } = require("../src/lib/seo/structured-data.ts");
+const { faqs } = require("../src/content/faqs.ts");
 
 test("canonical paths normalise without accepting external or query URLs", () => {
   assert.equal(normalizePath("/services/"), "/services");
@@ -37,13 +38,55 @@ test("unapproved content remains non-indexable without canonical or schema", () 
 });
 
 test("approved pages share one canonical URL across metadata and schema", () => {
-  const page = { path: "/", title: "MoBQue", description: "Approved visible content" };
+  const page = { path: "/", title: "Event Catering", description: "Approved visible content" };
   const metadata = createPageMetadata(page);
   const node = webPageNode({ path: page.path, name: page.title, description: page.description });
   assert.equal(metadata.alternates.canonical, "https://mobque.example/");
   assert.equal(metadata.openGraph.url, node.url);
+  assert.equal(metadata.title.absolute, "Event Catering | Mo-B-Que");
+  assert.equal(metadata.openGraph.title, metadata.title.absolute);
+  assert.equal(metadata.twitter.title, metadata.title.absolute);
   assert.equal(metadata.robots.index, true);
   assert.equal(schemaGraph(websiteNode(), node)["@graph"].length, 2);
+});
+
+test("child pages use the layout title template and share an accessible social image", () => {
+  const image = { src: "/halloween.jpeg", alt: "Pumpkins at the counter", width: 1600, height: 1200 };
+  const metadata = createPageMetadata({ path: "/services", title: "Services", description: "Event catering", image });
+  assert.equal(metadata.title, "Services");
+  assert.equal(metadata.openGraph.title, "Services | Mo-B-Que");
+  assert.equal(metadata.twitter.images[0].url, "https://mobque.example/halloween.jpeg");
+  assert.equal(metadata.openGraph.images[0].alt, image.alt);
+});
+
+test("the website and services reference one organisation with service areas only", () => {
+  const areas = ["Bristol", "Bath"];
+  const business = organizationNode(areas);
+  const page = webPageNode({ path: "/services", name: "Services", description: "Event catering" });
+  const services = [{ id: "staff", title: "Staff catering", description: "Meals for staff" }];
+  const [service] = serviceNodes("/services", services);
+  assert.deepEqual(business.areaServed, areas);
+  assert.equal(business.address, undefined);
+  assert.equal(websiteNode().publisher["@id"], business["@id"]);
+  assert.equal(service.provider["@id"], business["@id"]);
+  assert.equal(service.mainEntityOfPage["@id"], page["@id"]);
+  assert.equal(service["@id"], "https://mobque.example/services#staff");
+  assert.deepEqual(serviceNodes("/draft", services), []);
+});
+
+test("each FAQ section has three distinct questions and answers", () => {
+  const questions = new Set();
+  const answers = new Set();
+  for (const group of ["home", "services", "about", "menus"]) {
+    assert.equal(faqs[group].length, 3);
+    for (const { question, answer } of faqs[group]) {
+      assert.ok(question.trim() && answer.trim());
+      questions.add(question);
+      answers.add(answer);
+    }
+  }
+  assert.equal(questions.size, 12);
+  assert.equal(answers.size, 12);
 });
 
 test("structured-data graphs reject conflicting duplicate identifiers", () => {

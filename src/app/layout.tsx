@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Barlow_Condensed, DM_Sans } from "next/font/google";
 import { siteConfig } from "@/lib/seo/config";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { schemaGraph, websiteNode } from "@/lib/seo/structured-data";
+import { coverage } from "@/content/catering";
+import { organizationNode, schemaGraph, websiteNode } from "@/lib/seo/structured-data";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
@@ -34,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
-        {siteConfig.indexablePaths.length > 0 && <JsonLd data={schemaGraph(websiteNode())} />}
+        <JsonLd data={schemaGraph(organizationNode(coverage.areas), websiteNode())} />
       </body>
     </html>
   );

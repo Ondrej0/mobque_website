@@ -19,7 +19,10 @@ export function GalleryExperience({ albums, initialAlbumId }: GalleryExperienceP
   const openerRef = useRef<HTMLElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const touchStartRef = useRef<number | null>(null);
-  const allPhotographs: GalleryPhotograph[] = albums.flatMap((album) => album.photographs).filter((photo, index, photos) => photos.findIndex((candidate) => candidate.id === photo.id) === index);
+  const allPhotographs: GalleryPhotograph[] = albums
+    .flatMap((album) => album.photographs)
+    .filter((photo, index, photos) => photos.findIndex((candidate) => candidate.id === photo.id) === index)
+    .sort((first, second) => first.order - second.order);
   const allAlbum: GalleryAlbum = { id: allPhotosId, title: "All photos", order: 0, photographs: allPhotographs };
   const selectedAlbum = selectedAlbumId === allPhotosId
     ? allAlbum
@@ -77,7 +80,7 @@ export function GalleryExperience({ albums, initialAlbumId }: GalleryExperienceP
     <section className="bg-cream py-12 sm:py-16 lg:py-20" aria-labelledby="gallery-selector-heading">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[54px]">
         <p className="text-sm font-bold uppercase text-fire">Explore the gallery</p>
-        <h2 id="gallery-selector-heading" className="mt-3 mb-8 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold uppercase leading-[0.94]">Food and mobile catering.</h2>
+        <h2 id="gallery-selector-heading" className="mt-3 mb-8 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold uppercase leading-[0.94]">People, food and event setups</h2>
         <FilterTabs
           items={[{ id: allPhotosId, label: "All photos", href: "/gallery?album=all#gallery-display" }, ...albums.map((album) => ({ id: album.id, label: album.title, href: `/gallery?album=${album.id}#gallery-display` }))]}
           selectedId={selectedAlbum.id}

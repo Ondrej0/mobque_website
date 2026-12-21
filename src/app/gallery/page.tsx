@@ -12,15 +12,14 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { schemaGraph, webPageNode } from "@/lib/seo/structured-data";
 
 const pageContent = {
-  title: "Food & Mobile Catering Gallery",
-  description: "Browse illustrative photos of street food, mobile catering vans and trailers.",
+  path: "/gallery",
+  title: "Catering Gallery – People, Food & Events",
+  description: "Meet the family behind Mo-B-Que in photos from the counter and see examples of street food and mobile catering setups.",
 };
 
 export const metadata: Metadata = createPageMetadata({
-  path: "/gallery",
-  title: pageContent.title,
-  description: pageContent.description,
-  imagePath: photographs.burgers.src,
+  ...pageContent,
+  image: { ...photographs.halloween, alt: "Catering counter decorated with pumpkins for Halloween" },
 });
 
 export default async function GalleryPage({ searchParams }: { searchParams: Promise<{ album?: string | string[] }> }) {
@@ -30,11 +29,13 @@ export default async function GalleryPage({ searchParams }: { searchParams: Prom
 
   return (
     <main id="top">
-      <JsonLd data={schemaGraph(webPageNode({ path: "/gallery", name: pageContent.title, description: pageContent.description }))} />
+      <JsonLd data={schemaGraph(
+        webPageNode({ ...pageContent, name: pageContent.title }, "ImageGallery"),
+      )} />
       <section className="bg-charcoal py-12 text-cream sm:py-16 lg:py-20">
         <Container>
           <Reveal><SectionHeading as="h1" eyebrow="Food on the move." inverse className="max-w-3xl">Event catering gallery</SectionHeading></Reveal>
-          <Reveal delay={80}><p className="mt-7 max-w-2xl text-[18px] leading-[27px] text-text-light sm:text-[19px] sm:leading-[28.5px]">Browse examples of street food and mobile catering. These photos are for illustration.</p></Reveal>
+          <Reveal delay={80}><p className="mt-7 max-w-2xl text-[18px] leading-[27px] text-text-light sm:text-[19px] sm:leading-[28.5px]">See Mark, Alex and Harry behind the scenes at Mo-B-Que. We’ve also included illustrative photos of food and mobile setups, marked in the captions.</p></Reveal>
         </Container>
       </section>
 

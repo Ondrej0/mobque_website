@@ -6,7 +6,7 @@ export interface PageSeo {
   path: string;
   title: string;
   description: string;
-  imagePath?: string;
+  image?: { src: string; width: number; height: number; alt: string };
 }
 
 /** Pass content shared with the visible page. Indexing requires an approved route and origin. */
@@ -14,21 +14,26 @@ export function createPageMetadata(page: PageSeo): Metadata {
   const path = normalizePath(page.path);
   const index = isIndexable(path);
   const canonical = index ? absoluteUrl(path) : undefined;
-  const image = page.imagePath && canonical ? absoluteUrl(page.imagePath) : undefined;
+  const image = page.image && canonical ? {
+    url: absoluteUrl(page.image.src)!,
+    width: page.image.width, height: page.image.height, alt: page.image.alt,
+  } : undefined;
+  const brandedTitle = `${page.title} | ${siteConfig.name}`;
   return {
-    title: page.title,
+    // The root layout's template only applies to child route segments.
+    title: path === "/" ? { absolute: brandedTitle } : page.title,
     description: page.description,
     robots: { index, follow: index },
     ...(canonical ? {
       alternates: { canonical },
       openGraph: {
         type: "website", locale: siteConfig.locale, siteName: siteConfig.name,
-        url: canonical, title: page.title, description: page.description,
-        ...(image ? { images: [{ url: image }] } : {}),
+        url: canonical, title: brandedTitle, description: page.description,
+        ...(image ? { images: [image] } : {}),
       },
       twitter: {
         card: image ? "summary_large_image" : "summary",
-        title: page.title, description: page.description,
+        title: brandedTitle, description: page.description,
         ...(image ? { images: [image] } : {}),
       },
     } : {}),

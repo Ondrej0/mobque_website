@@ -4,24 +4,54 @@ import { absoluteUrl, isIndexable, normalizePath } from "./urls";
 export type SchemaNode = { "@type": string; "@id": string; [key: string]: unknown };
 export type Breadcrumb = { name: string; path: string };
 
+export function organizationNode(areas: readonly string[]): SchemaNode | undefined {
+  const url = absoluteUrl("/");
+  if (!url || !isIndexable("/")) return undefined;
+  return {
+    "@type": "Organization", "@id": `${url}#organization`,
+    name: siteConfig.name, url, areaServed: areas,
+  };
+}
+
 /** Render only when the origin and the corresponding visible content are confirmed. */
 export function websiteNode(): SchemaNode | undefined {
   if (!siteConfig.url || siteConfig.indexablePaths.length === 0) return undefined;
   return {
     "@type": "WebSite", "@id": `${siteConfig.url}/#website`,
-    url: siteConfig.url, name: siteConfig.name, inLanguage: siteConfig.language,
+    url: absoluteUrl("/"), name: siteConfig.name, inLanguage: siteConfig.language,
+    publisher: { "@id": `${siteConfig.url}/#organization` },
   };
 }
 
-export function webPageNode(page: { path: string; name: string; description: string }): SchemaNode | undefined {
+export function webPageNode(
+  page: { path: string; name: string; description: string },
+  type: "WebPage" | "AboutPage" | "ContactPage" | "ImageGallery" = "WebPage",
+): SchemaNode | undefined {
   const url = absoluteUrl(page.path);
   if (!url || !isIndexable(page.path)) return undefined;
   return {
-    "@type": "WebPage", "@id": `${url}#webpage`, url,
+    "@type": type, "@id": `${url}#webpage`, url,
     name: page.name, description: page.description,
+    ...(type === "AboutPage" ? { mainEntity: { "@id": `${siteConfig.url}/#organization` } } : {}),
     isPartOf: { "@id": `${siteConfig.url}/#website` },
     inLanguage: siteConfig.language,
   };
+}
+
+export function serviceNodes(
+  path: string,
+  services: readonly { id: string; title: string; description: string }[],
+): SchemaNode[] {
+  const url = absoluteUrl(path);
+  if (!url || !isIndexable(path)) return [];
+  return services.map(({ id, title, description }) => ({
+    "@type": "Service",
+    "@id": `${url}#${id}`,
+    name: title,
+    description,
+    provider: { "@id": `${siteConfig.url}/#organization` },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+  }));
 }
 
 export function breadcrumbNode(path: string, crumbs: readonly Breadcrumb[]): SchemaNode | undefined {

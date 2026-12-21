@@ -1,17 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { Container } from "@/components/ui/Container";
-import { photographs } from "@/content/photographs";
 
 export function VideoHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const manualPause = useRef(false);
   const [isPaused, setIsPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [hasPlayed, setHasPlayed] = useState(false);
 
   function play(video: HTMLVideoElement) {
     // WebKit can buffer media even with preload="none". Attach one source
@@ -78,22 +75,18 @@ export function VideoHero() {
         loop
         playsInline
         preload="none"
-        onPlaying={() => setHasPlayed(true)}
-        aria-label="Burgers being prepared for a catering event"
+        aria-hidden="true"
       />
-      {/* A native video poster has no srcset. Release this layer on playback. */}
-      {!hasPlayed && (
-        <Image src={photographs.burgers.src} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="-z-20 object-cover" />
-      )}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-charcoal/15" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal/85 via-charcoal/65 to-charcoal/40 lg:via-charcoal/55 lg:to-charcoal/15" aria-hidden="true" />
       <Container className="flex min-h-[560px] flex-col justify-end py-16 sm:min-h-[620px] sm:py-20 lg:min-h-[650px] lg:py-24">
-        <p className="mb-5 text-[13px] font-bold leading-[18.85px] text-button-cream">MoBQue catering</p>
-        <h1 className="max-w-4xl font-display text-[clamp(4rem,9vw,8rem)] font-bold uppercase leading-[0.86] tracking-[-0.02em]">
-          Great food.<br /><span className="text-fire">Reliable service.</span>
+        <p className="mb-5 text-[13px] font-bold leading-[18.85px] text-button-cream">Mo-B-Que</p>
+        <h1 className="font-display text-[clamp(2.75rem,15vw,4rem)] sm:text-[clamp(4rem,9vw,8rem)] font-bold uppercase leading-[0.86] tracking-[-0.02em]">
+          Event catering{" "}
+          <span className="block text-fire">in Bristol</span>{" "}
+          <span className="mt-3 block text-[clamp(1.5rem,7.5vw,2.25rem)] leading-none tracking-normal sm:text-[clamp(2.25rem,4vw,4rem)]">and the West of England</span>
         </h1>
-        <p className="mt-3 font-display text-[clamp(2.25rem,4vw,4rem)] font-bold uppercase leading-none text-cream">Every event.</p>
         <p className="mt-7 max-w-xl text-[18px] leading-[27px] text-cream/90 sm:text-[19px] sm:leading-[28.5px]">
-          Thoughtful menus, calm delivery and food that gives every gathering its own sense of occasion.
+          Our family has been feeding large crowds for over 40 years, from race days and festivals to corporate events.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-6">
           <ActionLink href="/contact">Make a catering enquiry</ActionLink>
